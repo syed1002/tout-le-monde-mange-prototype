@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tout le monde mange</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident London streetwear label, warm and community led
+   IDEA: a clothing tag and a club membership card in one brand world
+   PICTURE: campaign photography in big split panels, the loyalty card, the e-ticket
+   COLOUR and TYPE: white field, deep navy, signal red, bright blue accent; Archivo Black, Instrument Serif italic, DM Sans
+   LAYOUT: full width bands, 1280px content, sticky header, drawer basket */
+:root{color-scheme:light;--navy:#0B1B4A;--red:#D92736;--red2:#B01726;--blue:#1F4ABC;--sky:#EAEFFA;--off:#F6F7FA;--ink:#0B122A;--mute:#5F6B85;--line:#E2E6EF;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;background:var(--w);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;color:var(--navy);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,112px)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1.5px solid transparent;border-radius:2px;font:700 13px/1 "DM Sans";letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -6px rgba(11,27,74,.35)}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--red2)}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--blue)}
+.b-out{background:transparent;color:var(--navy);border-color:var(--navy)}.b-out:hover{background:var(--navy);color:#fff}
+.b-white{background:#fff;color:var(--navy)}.b-white:hover{background:var(--red);color:#fff}
+.full{width:100%}
+.eb{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "DM Sans";letter-spacing:.16em;color:var(--navy)}
+.eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.eb.lt{color:#fff}
+.chip{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:500 14px "DM Sans";transition:.2s}
+.chip:hover{border-color:var(--navy)}.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fld{display:grid;gap:8px}.fld label{font:600 13px "DM Sans"}
+.fld input,.fld textarea,.fld select{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--line);border-radius:4px;font:16px "DM Sans";color:var(--ink);background:#fff}
+.fld input:focus,.fld textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px var(--sky)}
+.fld .err{color:var(--red);font-size:13px;min-height:0}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chk{display:flex;gap:12px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.muted{color:var(--mute)}.small{font-size:13px}
+.view{animation:in .45s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.btn{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:var(--red);color:#fff;text-align:center;font:500 12px/1.4 "DM Sans";letter-spacing:.06em;padding:10px 16px}
+.ann b{letter-spacing:.12em}.ann a{font-weight:700;text-decoration:none;margin-left:6px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:18px}
+.hl,.hr{display:flex;gap:28px;align-items:center}.hr{justify-content:flex-end;gap:18px}
+.nl{background:none;border:0;padding:6px 0;white-space:nowrap;flex:none;font:600 13px "DM Sans";letter-spacing:.14em;color:var(--navy);text-transform:uppercase;text-decoration:underline 2px transparent;text-underline-offset:6px;transition:.2s}
+.nl:hover,.nl.on{color:var(--red);text-decoration-color:var(--red)}
+.logo{display:grid;justify-items:center;gap:7px;background:none;border:0;color:var(--navy)}
+.tm{background:var(--navy);color:#fff;font:400 14px "Archivo Black";letter-spacing:.05em;padding:6px 8px}
+.wm{font:400 clamp(14px,1.6vw,19px) "Archivo Black";letter-spacing:.16em}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--navy);border-radius:50%}
+.ib:hover{background:var(--sky)}
+.cnt{position:absolute;top:4px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 11px/19px "DM Sans";text-align:center;transition:transform .3s}
+.cnt.pop{transform:scale(1.35)}
+nav.main{display:flex;justify-content:center;gap:clamp(20px,4vw,52px);padding:8px max(5vw,16px) 16px;flex-wrap:wrap}
+nav.main .nl.mc::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.mob{display:none}
+@media(max-width:760px){.toast{top:auto;bottom:16px}.hl{display:none}.hrow{grid-template-columns:auto 1fr}.logo{justify-items:start}.mob{display:inline}nav.main{justify-content:flex-start;gap:18px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:12px}}
+</style>
+<div class="ann"><b>MEMBERS ONLY</b> &nbsp;·&nbsp; ebe.worldwide DJ Night &nbsp;·&nbsp; Fri 12 Feb 2027 <a href="#club">Join free and get tickets →</a></div>
+<header class="top">
+  <div class="wrap hrow">
+    <div class="hl"><button class="nl" data-go="his">His</button><button class="nl" data-go="hers">Hers</button></div>
+    <button class="logo" data-go="home" aria-label="Tout le monde mange home"><span class="tm">TM</span><span class="wm">TOUT LE MONDE MANGE</span></button>
+    <div class="hr">
+      <button class="ib" id="acctBtn" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+      <button class="ib" id="bagBtn" aria-label="Open bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cnt">0</span></button>
+    </div>
+  </div>
+  <nav class="main wrap" aria-label="Main">
+    <button class="nl mob" data-go="his">His</button><button class="nl mob" data-go="hers">Hers</button>
+    <button class="nl mc" data-go="club">Members Club</button><button class="nl" data-go="about">About us</button><button class="nl" data-go="contact">Contact</button>
+  </nav>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<style>
+footer{background:var(--navy);color:#fff}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);height:6px}.tri i:nth-child(1){background:var(--blue)}.tri i:nth-child(2){background:#fff}.tri i:nth-child(3){background:var(--red)}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:48px;padding-block:72px 56px}
+.fgrid h4{font:700 12px "DM Sans";letter-spacing:.14em;opacity:.55;margin:0 0 14px}
+.fgrid button{display:block;background:none;border:0;color:#fff;padding:5px 0;font-size:15px;text-align:left}
+.fgrid button:hover{color:#ffb3ba}
+.ftag{font-size:34px;line-height:1.1;margin-top:20px;max-width:420px}
+.flegal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-block:22px 26px;font-size:13px;opacity:.7}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+  <div class="tri"><i></i><i></i><i></i></div>
+  <div class="wrap fgrid">
+    <div><span class="tm" style="background:#fff;color:var(--navy)">TM</span><div class="wm" style="margin-top:10px">TOUT LE MONDE MANGE</div><div class="ftag it">Providing for the people you love and care for.</div></div>
+    <div><h4>SHOP</h4><button data-go="his">His</button><button data-go="hers">Hers</button><button data-go="his" data-scroll="sizes">Size guide</button></div>
+    <div><h4>HELP</h4><button data-go="contact">Delivery and returns</button><button data-go="contact">Contact us</button><button data-go="club">Members club</button><button data-go="account">My account</button></div>
+    <div><h4>FOLLOW</h4><a href="https://www.instagram.com/" style="display:block;padding:5px 0;text-decoration:none">Instagram · Tout le monde mange</a><a href="https://www.instagram.com/" style="display:block;padding:5px 0;text-decoration:none">Instagram · ebe.worldwide</a></div>
+  </div>
+  <div class="wrap flegal"><span>© 2026 Tout le monde mange</span><span>Prototype for review. No real payments are taken.</span><span>Privacy policy &nbsp; Terms &nbsp; Cookies</span></div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(11,27,74,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:61;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.drawer.on{transform:none;visibility:visible;box-shadow:-20px 0 40px rgba(11,27,74,.2);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow-y:auto;padding:4px 28px}
+.df{padding:20px 28px 28px;border-top:1px solid var(--line);display:grid;gap:12px}
+.bi{display:grid;grid-template-columns:84px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.bi .th{height:104px;background:var(--off)}
+.step{display:inline-flex;border:1px solid var(--line);border-radius:4px}
+.step button{width:40px;height:40px;background:none;border:0;color:var(--navy);font-size:18px}
+.step span{width:34px;display:grid;place-items:center;font-weight:600}
+.lnk{background:none;border:0;padding:0;color:var(--mute);font-size:13px;text-decoration:underline}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:70;padding:20px;pointer-events:none;opacity:0;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:#fff;border-radius:12px;padding:44px;max-width:520px;width:100%;text-align:center;display:grid;gap:18px;justify-items:center;transform:translateY(16px);transition:transform .35s}
+.modal.on .mbox{transform:none}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.toast{position:fixed;top:150px;right:max(5vw,16px);z-index:80;background:var(--navy);color:#fff;border-radius:6px;padding:14px 18px 14px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 36px rgba(11,27,74,.3);transform:translateX(calc(100% + 10vw));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s;max-width:calc(100% - 32px)}
+.toast.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast .okc{width:28px;height:28px;flex:none}
+.toast button{background:none;border:0;color:#fff;font-weight:700;font-size:13px;text-decoration:underline;white-space:nowrap}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dh"><h3 style="font-size:28px">Your bag</h3><button class="ib" data-close aria-label="Close bag"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="db" id="bagBody"></div>
+  <div class="df" id="bagFoot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"><span class="okc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span><div><b style="font-size:14px" id="tT">Added to bag</b><div class="small" style="opacity:.75" id="tS"></div></div><button data-bag>View bag →</button></div>
+
+<style>
+/* views */
+.hero{display:grid;grid-template-columns:1fr 1fr}
+.panel{position:relative;height:min(82vh,780px);min-height:520px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;background:#ccd}
+.panel img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.panel:hover img{transform:scale(1.04)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(11,27,74,.88))}
+.pc{position:absolute;left:clamp(20px,3vw,44px);bottom:clamp(24px,3vw,48px);right:20px;z-index:1;color:#fff;display:grid;gap:16px;justify-items:start}
+.pc .big{font:400 clamp(72px,9vw,132px)/.9 "Archivo Black";letter-spacing:-.02em}
+.pc .it{font-size:clamp(22px,2.2vw,30px)}
+.idx{position:absolute;left:24px;top:24px;z-index:1;background:#fff;color:var(--navy);font:700 11px "DM Sans";letter-spacing:.14em;padding:7px 12px}
+.strip{background:var(--navy);color:#fff}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(32px,6vw,80px);align-items:center}
+.strip h2{color:#fff;font-size:clamp(44px,5.4vw,76px)}
+.strip h2 .it{display:block;font-size:1.13em}
+.perks{display:flex;flex-wrap:wrap;gap:10px}.perks span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;font-size:13px}
+.evc{background:#fff;color:var(--ink)}
+.evi{position:relative;height:300px}
+.date{position:absolute;left:20px;top:20px;background:var(--red);color:#fff;text-align:center;padding:10px 14px;font:700 11px "DM Sans";letter-spacing:.14em}
+.date b{display:block;font:400 30px/1 "Archivo Black";letter-spacing:0}
+.evb{padding:30px 32px 32px;display:grid;gap:18px}
+.kv{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:13px 0;font-size:15px}
+.kv span:first-child{font:700 11px "DM Sans";letter-spacing:.14em;color:var(--mute);padding-top:3px}
+.kv span:last-child{font-weight:600;text-align:right}
+.secH{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.secH h2{font-size:clamp(36px,4vw,52px)}.secH h2 .it{font-size:1.15em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 24px}
+.card{display:grid;gap:12px;cursor:pointer}
+.ci{position:relative;aspect-ratio:4/5;background:var(--off);overflow:hidden}
+.ci img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.card:hover .ci img{transform:scale(1.05)}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--navy);font:700 10px "DM Sans";letter-spacing:.12em;padding:6px 10px}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;opacity:0;transform:translateY(10px);transition:.3s}
+.card:hover .qa,.card:focus-within .qa{opacity:1;transform:none}
+.cmeta{display:flex;justify-content:space-between;gap:10px}
+.cat{font:600 11px "DM Sans";letter-spacing:.12em;color:var(--red)}
+.cn{font-weight:600;font-size:17px}.cp{font-weight:600;font-size:17px;color:var(--navy);white-space:nowrap}
+.marq{background:var(--red);color:#fff;overflow:hidden;padding:24px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:36px;align-items:center;font:400 34px "Archivo Black";animation:mq 28s linear infinite}
+.marq i{width:10px;height:10px;border-radius:50%;background:#fff;display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.panel{height:70vh}.sgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+/* shop */
+.stitle{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.stitle h1{font-size:clamp(64px,8vw,104px)}
+.tabs{display:inline-flex;border:1.5px solid var(--navy);border-radius:2px}
+.tabs button{border:0;background:none;padding:15px 38px;font:700 13px "DM Sans";letter-spacing:.14em;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:36px 22px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.filters .chips{display:flex;gap:8px;flex-wrap:wrap}
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.info3>div{background:var(--off);padding:32px}
+table{border-collapse:collapse;width:100%;font-size:14px}th{font:700 11px "DM Sans";letter-spacing:.12em;color:var(--mute);text-align:left;padding:8px 0}td{border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:900px){.info3{grid-template-columns:1fr}}
+.crumb{font-size:13px;color:var(--mute);padding-top:28px}.crumb b{color:var(--navy)}
+</style>
+<style>
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(28px,5vw,64px);align-items:start;padding-block:24px 96px}
+.gal{display:grid;gap:14px}
+.gmain{aspect-ratio:5/6;background:var(--off);position:relative;overflow:hidden}
+.gmain img{position:absolute;inset:0;opacity:0;transition:opacity .45s}.gmain img.on{opacity:1}
+.thumbs{display:flex;gap:12px}.thumbs button{width:96px;aspect-ratio:4/5;border:2px solid transparent;padding:0;background:var(--off);border-radius:2px;overflow:hidden}.thumbs button.on{border-color:var(--navy)}
+.pinfo{display:grid;gap:26px;position:sticky;top:150px}
+.pinfo h1{font-size:clamp(34px,3.6vw,46px)}
+.pts{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:var(--navy);border-radius:999px;padding:6px 12px;font:600 12px "DM Sans"}
+.sw{display:flex;gap:10px}.sw button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);padding:4px;background:#fff}.sw button.on{border-color:var(--navy)}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;border:1px solid var(--line)}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sizes button{min-height:50px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font:600 15px "DM Sans";color:var(--ink);transition:.2s}
+.sizes button:hover{border-color:var(--navy)}.sizes button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sizes.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.buy{display:flex;gap:12px}.buy .step button,.buy .step span{height:52px}
+.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;padding:18px 0;font-weight:700;cursor:pointer}
+.acc summary::after{content:"+";font-size:22px;line-height:1;color:var(--navy);transition:transform .3s}.acc[open] summary::after{transform:rotate(45deg)}
+.acc p{margin:0 0 18px;color:var(--mute)}
+@media(max-width:900px){.pdp{grid-template-columns:1fr}.pinfo{position:static}}
+/* club */
+.chero{background:var(--navy);color:#fff}
+.chg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,6vw,80px);align-items:center}
+.chero h1{color:#fff;font-size:clamp(46px,5.4vw,76px)}.chero h1 .it{display:block;font-size:1.13em}
+.ck{display:grid;gap:12px}.ck div{display:flex;gap:12px;align-items:center}.ck i{width:24px;height:24px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.chimg{position:relative;height:460px}
+.nxt{position:absolute;left:24px;bottom:24px;background:#fff;color:var(--navy);padding:14px 18px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.sc{background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,48px);display:grid;gap:22px;align-content:start}
+.sn{display:flex;align-items:center;gap:12px;font:700 12px "DM Sans";letter-spacing:.16em}
+.sn i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;letter-spacing:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:2px}
+.seg button{min-height:48px;border:0;background:#fff;font:700 13px "DM Sans";letter-spacing:.14em;color:var(--navy);transition:.2s}.seg button.on{background:var(--navy);color:#fff}
+.lock{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:700 10px "DM Sans";letter-spacing:.14em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{border:1.5px solid var(--line);border-radius:3px;padding:20px;background:#fff;text-align:left;display:grid;gap:14px;transition:.2s}
+.opt.on{border:2px solid var(--navy)}
+.opt .r{display:flex;justify-content:space-between;align-items:center}
+.rad{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}.opt.on .rad{border-color:var(--navy)}.opt.on .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.price{font:400 24px "Archivo Black";color:var(--navy)}
+.locked{opacity:.4;pointer-events:none;filter:grayscale(.3)}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.tot b{font:400 32px "Archivo Black";color:var(--navy)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how>div{border-top:2px solid var(--navy);padding-top:28px;display:grid;gap:10px}
+.how .n{font:400 48px "Archivo Black";color:var(--red)}
+.gall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.gall>div{height:300px;background:var(--off);display:flex;align-items:end;padding:18px;font:700 11px "DM Sans";letter-spacing:.14em;color:#8a93ab}
+@media(max-width:900px){.chg,.steps,.how{grid-template-columns:1fr}.chimg{height:320px}.gall{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+</style>
+<style>
+/* checkout, ticket, login, account, about, contact */
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start;padding-block:40px 112px}
+.co h1{font-size:clamp(48px,6vw,72px)}
+.sum{background:var(--off);padding:32px;display:grid;gap:18px;position:sticky;top:150px}
+.li{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center}
+.li .th{height:72px;border-radius:4px;overflow:hidden;background:#dde}
+.srow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.note{display:flex;gap:10px;align-items:center;border-radius:6px;padding:14px 16px;font-size:13px}
+.brands{display:flex;gap:6px}.brands span{border:1px solid var(--line);border-radius:3px;padding:3px 7px;font:700 10px "DM Sans";letter-spacing:.06em;color:var(--navy)}
+@media(max-width:900px){.co{grid-template-columns:1fr}.sum{position:static}}
+.tkwrap{background:var(--sky);min-height:70vh;display:grid;place-items:center;padding:72px 16px;gap:22px;align-content:center}
+.ticket{width:min(580px,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 48px rgba(11,27,74,.14);position:relative}
+.tkt{background:var(--navy);color:#fff;padding:28px 34px;display:flex;justify-content:space-between;align-items:center}
+.tkb{padding:34px;display:grid;gap:26px}
+.k{font:700 11px "DM Sans";letter-spacing:.16em;color:var(--red);margin-bottom:6px}
+.v{font-weight:600;font-size:18px;color:var(--navy)}
+.perf{position:relative;border-top:1.5px dashed var(--line);margin:0 24px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sky)}.perf::before{left:-36px}.perf::after{right:-36px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px)}
+.lgl{background:var(--navy);color:#fff;padding:clamp(40px,6vw,96px) max(5vw,16px);display:grid;gap:32px;align-content:start}
+.lgl h1{color:#fff;font-size:clamp(46px,5vw,72px)}.lgl h1 .it{display:block;font-size:1.1em}
+.lgr{padding:clamp(40px,6vw,112px) clamp(20px,6vw,96px);display:grid;gap:22px;align-content:start}
+.lcard{width:min(420px,100%);aspect-ratio:420/264;border-radius:18px;background:radial-gradient(circle at 0 0,rgba(31,74,188,.75),transparent 55%),var(--navy);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 44px -12px rgba(11,27,74,.55);padding:6% 6% 0;display:grid;grid-template-rows:auto 1fr auto;font-family:"DM Sans"}
+.lcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--blue) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.lcard .lt{display:flex;justify-content:space-between;align-items:center;font:400 10px "Archivo Black";letter-spacing:.16em}
+.lcard .lt small{font:700 9px "DM Sans";letter-spacing:.18em;opacity:.7}
+.lcard .lp{align-self:center}.lcard .lp b{display:block;font:400 clamp(30px,4vw,46px)/1 "Archivo Black"}
+.lcard .lb{display:flex;justify-content:space-between;padding-bottom:9%;font:700 13px "DM Sans";letter-spacing:.1em}.lcard .lb small{display:block;font-size:8px;letter-spacing:.18em;opacity:.55;margin-bottom:3px}
+.tilt{transform:rotate(-4deg)}
+.acct{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:48px 112px}
+.side{display:grid;gap:4px;align-content:start}.side button{text-align:left;background:none;border:0;border-left:3px solid transparent;padding:12px 14px;font:500 15px "DM Sans";color:var(--navy);border-radius:4px}.side button.on{background:var(--sky);border-left-color:var(--red);font-weight:700}
+.bal{background:var(--off);padding:32px;display:grid;gap:16px}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:999px;transition:width .8s}
+.r1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cards3>div{border:1px solid var(--line);border-radius:4px;padding:24px;display:grid;gap:10px}
+@media(max-width:900px){.lg,.acct,.r1,.cards3{grid-template-columns:1fr}.side{grid-auto-flow:column;overflow-x:auto}}
+.quote{background:var(--red);color:#fff;text-align:center}.quote p{font-size:clamp(40px,5.4vw,76px);line-height:1.05;max-width:1040px;margin:0 auto 24px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.vals>div{border-top:2px solid var(--navy);padding-top:28px;display:grid;gap:12px;align-content:start}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(32px,6vw,96px);align-items:start}
+.cl>div{border-top:1px solid var(--line);padding:20px 0}
+@media(max-width:900px){.vals{grid-template-columns:1fr 1fr}.ct{grid-template-columns:1fr}}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG={his:'img/his.jpg',hers:'img/hers.jpg',polo:'img/polo.jpg',event:'img/event.jpg'};
+const P=[
+ {id:'h1',g:'his',n:'Long sleeve polo',c:'Polos',p:65,img:'polo',alt:['his','hers'],tag:'CORE · NEW'},
+ {id:'h2',g:'his',n:'T-shirt',c:'Tops',p:35,img:'his',alt:['polo']},
+ {id:'h3',g:'his',n:'Hoodie',c:'Tops',p:70,img:'polo',alt:['his']},
+ {id:'h4',g:'his',n:'Fleece jumper',c:'Tops',p:60,img:'his',alt:['polo']},
+ {id:'h5',g:'his',n:'Tracksuit',c:'Sets',p:95,img:'his',alt:['polo']},
+ {id:'h6',g:'his',n:'Jeans',c:'Bottoms',p:75,img:'polo',alt:['his']},
+ {id:'h7',g:'his',n:'Shorts',c:'Bottoms',p:40,img:'his',alt:['polo']},
+ {id:'h8',g:'his',n:'Jacket',c:'Outerwear',p:120,img:'polo',alt:['his']},
+ {id:'s1',g:'hers',n:'Crop polo',c:'Polos',p:55,img:'hers',alt:['polo','his'],tag:'CORE · NEW'},
+ {id:'s2',g:'hers',n:'T-shirt',c:'Tops',p:35,img:'polo',alt:['hers']},
+ {id:'s3',g:'hers',n:'Hoodie',c:'Tops',p:70,img:'hers',alt:['polo']},
+ {id:'s4',g:'hers',n:'Fleece jumper',c:'Tops',p:60,img:'polo',alt:['hers']},
+ {id:'s5',g:'hers',n:'Tracksuit',c:'Sets',p:95,img:'hers',alt:['polo']},
+ {id:'s6',g:'hers',n:'Jeans',c:'Bottoms',p:75,img:'hers',alt:['polo']},
+ {id:'s7',g:'hers',n:'Shorts',c:'Bottoms',p:40,img:'polo',alt:['hers']},
+ {id:'s8',g:'hers',n:'Jacket',c:'Outerwear',p:120,img:'hers',alt:['polo']}];
+const CATS=['All','Polos','Tops','Sets','Bottoms','Outerwear'];
+const today=(()=>{const d=new Date();return d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+' '+d.getFullYear();})();
+let S={cart:[],member:null,logged:false,points:0,act:[],filter:'All',pid:'h1',sel:{img:0,col:'Navy',size:'',qty:1},tk:{type:'std',qty:1},co:'cart',shopPref:'Both',topic:'Tickets',usePts:false,lastTicket:null};
+try{const s=JSON.parse(localStorage.getItem('tlmm')||'null');if(s)S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem('tlmm',JSON.stringify(S));}catch(e){}};
+const gbp=n=>'£'+(Number.isInteger(n)?n:n.toFixed(2));
+const prod=id=>P.find(x=>x.id===id)||P[0];
+const cartQty=()=>S.cart.reduce((a,b)=>a+b.q,0);
+const cartTotal=()=>S.cart.reduce((a,b)=>a+b.q*b.p,0);
+const tkPrice=()=>S.tk.type==='std'?10:15;
+const CHECK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>';
+const STAR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D92736" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>';
+const LOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+const card=(x,quick=true)=>`<article class="card" data-prod="${x.id}" tabindex="0" aria-label="${esc(x.n)}">
+ <div class="ci"><img src="${IMG[x.img]}" alt="" loading="lazy">${x.tag?`<span class="tag">${x.tag}</span>`:''}${quick?`<button class="btn b-navy qa" data-quick="${x.id}">Quick add · M</button>`:''}</div>
+ <div class="cmeta"><div><div class="cat">${x.g.toUpperCase()} · ${x.c.toUpperCase()}</div><div class="cn">${esc(x.n)}</div></div><div class="cp">${gbp(x.p)}</div></div></article>`;
+const lcard=(cls='')=>{const m=S.member||{name:'Your name',no:'TLMM 0000 0000'};return `<div class="lcard ${cls}"><div class="lt"><span><span class="tm" style="background:#fff;color:var(--navy);font-size:9px;padding:3px 5px">TM</span> &nbsp;TOUT LE MONDE MANGE</span><small>MEMBERS CARD</small></div><div class="lp"><small style="font:700 9px DM Sans;letter-spacing:.18em;opacity:.6">POINTS</small><b>${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:18px;opacity:.85">${gbp(S.points/100)} to spend</span></div><div class="lb"><span><small>MEMBER</small>${esc(m.name.toUpperCase())}</span><span style="text-align:right"><small>MEMBER NO.</small>${m.no}</span></div></div>`;};
+
+const V={
+home:()=>`<section class="hero">
+ ${[['his','HIS','Long sleeve polos and the latest menswear.','01'],['hers','HERS','Crop polos and the latest womenswear.','02']].map(([k,l,s,n])=>`<button class="panel" data-go="${k}"><img src="${IMG[k]}" alt="${l} campaign"><span class="idx">${n} / ${l}</span><span class="pc"><span class="big">${l}</span><span class="it">${s}</span><span class="btn b-white">Shop ${l.toLowerCase()}</span></span></button>`).join('')}
+</section>
+<section class="strip band"><div class="wrap sgrid">
+ <div style="display:grid;gap:28px;justify-items:start"><span class="eb lt">THE MEMBERS CLUB · ebe.worldwide</span><h2>Everybody eats. <span class="it">Members eat first.</span></h2>
+ <p style="opacity:.8;max-width:520px;font-size:19px;margin:0">Free to join. Members get first access to every drop, launch codes, points on every purchase and the only way in to ebe.worldwide events.</p>
+ <div class="perks"><span>Event access</span><span>Early drops</span><span>Launch codes</span><span>5 points per £1</span></div>
+ <button class="btn b-red" data-go="club">Join the club →</button></div>
+ <div class="evc"><div class="evi"><img src="${IMG.event}" alt="DJ night crowd"><span class="date">FEB<b>12</b></span><span class="idx" style="left:auto;right:20px">COMING UP</span></div>
+ <div class="evb"><div><h3 style="font-size:30px">ebe.worldwide DJ Night</h3><div class="it muted" style="font-size:21px">presented by Tout le monde mange</div></div>
+ <div><div class="kv"><span>WHEN</span><span>Fri 12 Feb 2027 · 10pm to 4am</span></div><div class="kv"><span>WHERE</span><span>10 Below, Beckenham</span></div><div class="kv"><span>ENTRY</span><span>Members £10 · Late £15</span></div></div>
+ <button class="btn b-navy full" data-go="club" data-scroll="step2">Join and get tickets</button></div></div>
+</div></section>
+<section class="band wrap"><div class="secH"><div style="display:grid;gap:14px"><span class="eb">SHOP</span><h2>The core <span class="it">collection</span></h2></div><button class="nl" data-go="his">View all →</button></div>
+ <div class="grid">${['h1','s1','h5','s3'].map(i=>card(prod(i))).join('')}</div></section>
+<div class="marq" aria-hidden="true"><div>${Array(8).fill('<span>EVERYBODY EATS</span><i></i><span>TOUT LE MONDE MANGE</span><i></i>').join('')}</div></div>`,
+
+shop:g=>{const list=P.filter(x=>x.g===g&&(S.filter==='All'||x.c===S.filter));return `<section class="wrap">
+ <div class="crumb">Home / Shop / <b>${g==='his'?'His':'Hers'}</b></div>
+ <div class="stitle" style="margin-top:20px"><div><h1>${g==='his'?'His':'Hers'}</h1><div class="it muted" style="font-size:28px">${g==='his'?'Long sleeve polos and the latest menswear.':'Crop polos and the latest womenswear.'}</div></div>
+ <div class="tabs" role="tablist"><button class="${g==='his'?'on':''}" data-go="his">HIS</button><button class="${g==='hers'?'on':''}" data-go="hers">HERS</button></div></div>
+ <div class="filters"><div class="chips">${CATS.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-filter="${c}">${c}</button>`).join('')}</div><div class="small"><span class="muted">${list.length} item${list.length===1?'':'s'}</span> &nbsp; <button class="lnk" style="color:var(--navy);font-weight:600" data-scrollto="sizes">Size guide</button></div></div>
+ <div class="grid" style="row-gap:56px">${list.map(x=>card(x)).join('')||'<p class="muted">Nothing here yet. New drops land soon.</p>'}</div>
+ <div class="info3" style="margin-block:96px 112px">
+  <div id="sizes"><h3 style="font-size:24px;margin-bottom:12px">Size guide</h3><table><tr><th>SIZE</th><th>CHEST</th><th>LENGTH</th><th>SLEEVE</th></tr>${['S','M','L','XL'].map(s=>`<tr><td>${s}</td><td>TBC</td><td>TBC</td><td>TBC</td></tr>`).join('')}</table><p class="small muted">Measurements to be added by the brand.</p></div>
+  <div><h3 style="font-size:24px;margin-bottom:12px">Delivery</h3><div class="kv"><span>UK STANDARD</span><span>Price and times TBC</span></div><div class="kv"><span>UK EXPRESS</span><span>Price and times TBC</span></div><div class="kv"><span>RETURNS</span><span>14 days, unworn, tags on</span></div></div>
+  <div style="background:var(--navy);color:#fff;display:grid;gap:16px;align-content:start"><span class="eb lt">MEMBERS CLUB</span><h3 style="color:#fff;font-size:28px">Members get it first.</h3><p style="opacity:.75;margin:0">New drops open to members before anyone else, and every £1 earns 5 points.</p><button class="btn b-red" data-go="club" style="justify-self:start">Join free</button></div>
+ </div></section>`;},
+
+product:()=>{const x=prod(S.pid),pics=[x.img,...x.alt],s=S.sel;const recs=P.filter(y=>y.id!==x.id).sort((a,b)=>(a.g===x.g)-(b.g===x.g)).slice(0,4);return `<section class="wrap">
+ <div class="crumb">Home / <button class="lnk" data-go="${x.g}">${x.g==='his'?'His':'Hers'}</button> / <b>${esc(x.n)}</b></div>
+ <div class="pdp"><div class="gal"><div class="gmain">${pics.map((k,i)=>`<img src="${IMG[k]}" alt="${esc(x.n)} photo ${i+1}" class="${s.img===i?'on':''}">`).join('')}${x.tag?`<span class="tag" style="left:20px;top:20px">${x.tag}</span>`:''}</div>
+  <div class="thumbs">${pics.map((k,i)=>`<button class="${s.img===i?'on':''}" data-img="${i}" aria-label="Photo ${i+1}"><img src="${IMG[k]}" alt=""></button>`).join('')}</div></div>
+ <div class="pinfo"><div style="display:grid;gap:10px"><span class="cat" style="font-size:12px">${x.g.toUpperCase()} · ${x.c.toUpperCase()}</span><h1>${esc(x.n)}</h1><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:26px;font-weight:600;color:var(--navy)">${gbp(x.p)}</span><span class="pts">${STAR} Members earn ${x.p*5} points</span></div></div>
+  <p class="it muted" style="font-size:22px;line-height:1.3;margin:0">Premium fabric and a tipped collar. A core piece you keep, not a trend you replace.</p>
+  <div style="display:grid;gap:12px"><div><b>Colour:</b> ${s.col}</div><div class="sw">${[['Navy','#0B1B4A'],['White','#fff'],['Red','#D92736']].map(([n,c])=>`<button class="${s.col===n?'on':''}" data-col="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('')}</div></div>
+  <div style="display:grid;gap:12px"><div style="display:flex;justify-content:space-between"><b>Size</b><button class="lnk" style="color:var(--navy)" data-go="${x.g}" data-scroll="sizes">Size guide</button></div><div class="sizes" id="sizes">${['S','M','L','XL'].map(z=>`<button class="${s.size===z?'on':''}" data-size="${z}">${z}</button>`).join('')}</div><div class="small" id="szErr" style="color:var(--red);min-height:18px"></div></div>
+  <div class="buy"><div class="step"><button data-pq="-1" aria-label="Less">−</button><span>${s.qty}</span><button data-pq="1" aria-label="More">+</button></div><button class="btn b-red" style="flex:1" data-add>Add to bag</button></div>
+  <button class="btn b-out full" data-buynow>Buy now</button>
+  <div>${[['Details','Premium heavyweight knit. Tipped collar and cuffs. Three button placket. Embroidered TM on the chest.',1],['Size and fit','Regular fit. True to size. Model is 6ft 1 and wears M.'],['Delivery and returns','UK delivery prices and times to be confirmed. Returns within 14 days, unworn, tags on.']].map(([t,b,o])=>`<details class="acc" ${o?'open':''}><summary>${t}</summary><p>${b}</p></details>`).join('')}</div>
+ </div></div>
+ <div style="padding-bottom:112px"><h2 style="font-size:36px;margin-bottom:32px">You might also like</h2><div class="grid">${recs.map(r=>card(r)).join('')}</div></div></section>`;},
+
+club:()=>{const m=S.member,t=S.tk;return `<section class="chero band"><div class="wrap chg">
+ <div style="display:grid;gap:28px;justify-items:start"><span class="eb lt">THE MEMBERS CLUB</span><h1>Everybody eats. <span class="it">Members eat first.</span></h1><p style="opacity:.8;font-size:19px;max-width:540px;margin:0">Joining is free. It's the only way in to ebe.worldwide events, it puts you first in line for every drop, and every £1 you spend earns points.</p>
+ <div class="ck">${['ebe.worldwide event access','Early access to drops','Members only launch codes','5 points for every £1, online and in store'].map(p=>`<div><i>${CHECK}</i>${p}</div>`).join('')}</div></div>
+ <div class="chimg"><img src="${IMG.event}" alt="ebe.worldwide event"><div class="nxt"><div style="font:700 10px DM Sans;letter-spacing:.16em;color:var(--red)">NEXT EVENT</div><div style="font:400 26px Archivo Black">12.02.27</div></div></div></div></section>
+<section class="band" style="background:var(--off)"><div class="wrap"><div style="display:grid;gap:14px;margin-bottom:44px"><span class="eb">HOW TO GET IN</span><h2 style="font-size:clamp(36px,4vw,52px)">Join free. <span class="it" style="font-size:1.15em">Then grab your ticket.</span></h2></div>
+ <div class="steps">
+ <div class="sc" id="step1">${m?`<div class="sn" style="color:var(--red)"><i style="background:var(--red)">1</i>STEP 1 · DONE</div><span class="okc">${CHECK.replace('14','30').replace('14','30')}</span><div><h3 style="font-size:40px">You're in, ${esc(m.name.split(' ')[0])}.</h3><div class="it muted" style="font-size:22px">Welcome to the club. Tickets are unlocked.</div></div>
+  <div><div class="kv"><span>MEMBER NAME</span><span>${esc(m.name)}</span></div><div class="kv"><span>MEMBER NO.</span><span>${m.no}</span></div><div class="kv"><span>POINTS</span><span>${S.points.toLocaleString('en-GB')}</span></div></div>
+  <div class="note" style="background:var(--sky);color:var(--navy)">Your e-ticket carries this name. Bring matching photo ID on the night.</div><button class="btn b-out full" data-go="account">View my account</button>`
+ :`<div class="sn" style="color:var(--red)"><i style="background:var(--red)">1</i>STEP 1</div><div><h3 style="font-size:40px">Join the club</h3><div class="it muted" style="font-size:22px">Free. Takes less than a minute. 500 welcome points.</div></div>
+  <form id="joinF" novalidate style="display:grid;gap:18px">
+  <div class="fld"><label for="jn">Full name</label><input id="jn" autocomplete="name" placeholder="Your full name"><div class="err"></div></div>
+  <div class="fld"><label for="je">Email</label><input id="je" type="email" autocomplete="email" placeholder="you@email.com"><div class="err"></div></div>
+  <div class="row2"><div class="fld"><label for="ji">Instagram handle</label><input id="ji" placeholder="@yourhandle"></div><div class="fld"><label for="jd">Date of birth</label><input id="jd" type="date"><div class="err"></div></div></div>
+  <div class="fld"><label>I mostly shop</label><div class="seg">${['His','Hers','Both'].map(o=>`<button type="button" class="${S.shopPref===o?'on':''}" data-pref="${o}">${o.toUpperCase()}</button>`).join('')}</div></div>
+  <label class="chk"><input type="checkbox" id="jc" checked> Email me about drops and events. I can unsubscribe any time.</label>
+  <button class="btn b-red full" type="submit">Join free</button></form>
+  <div class="small muted"><b style="color:var(--red);border:1px solid var(--red);padding:1px 5px;border-radius:2px">18+</b> &nbsp;Events are 18+. Photo ID checked at the door.</div>`}</div>
+ <div class="sc" id="step2"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="sn" style="color:var(--navy)"><i style="background:var(--navy)">2</i>STEP 2 · MEMBERS ONLY</div><span class="lock" style="background:${m?'var(--red)':'var(--sky)'};color:${m?'#fff':'var(--navy)'}">${LOCK} ${m?'UNLOCKED':'LOCKED'}</span></div>
+  <div><h3 style="font-size:36px">ebe.worldwide DJ Night</h3><div class="it muted" style="font-size:22px">presented by Tout le monde mange</div></div>
+  <div style="display:grid;gap:8px;font-weight:500"><span>📅&#xFE0E; Friday 12 February 2027 · 10pm to 4am</span><span>10 Below, Beckenham, south east London</span></div>
+  <div class="${m?'':'locked'}" style="display:grid;gap:20px" aria-disabled="${!m}">
+   <div class="opts">${[['std','Standard entry','Entry before midnight',10],['late','Late entry','Entry after midnight',15]].map(([k,a,b,p])=>`<button class="opt ${t.type===k?'on':''}" data-tk="${k}"><span class="r"><span class="rad"></span><span class="price">£${p}</span></span><span><b>${a}</b><br><span class="small muted">${b}</span></span></button>`).join('')}</div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><div><b>Quantity</b><div class="small muted">Max 4 per member</div></div><div class="step"><button data-tq="-1" aria-label="Fewer tickets">−</button><span>${t.qty}</span><button data-tq="1" aria-label="More tickets">+</button></div></div>
+   <div class="tot"><span style="font-weight:700">Total</span><b>£${tkPrice()*t.qty}</b></div></div>
+  ${m?`<button class="btn b-red full" data-buytk>Checkout · £${tkPrice()*t.qty}</button>`:`<button class="btn b-navy full" data-scrollto="step1">${LOCK} Join to unlock tickets</button>`}
+  <p class="small muted" style="margin:0">Tickets are tied to your membership and are non transferable. Photo booth, games with polos as prizes, and DJs from TBV Productions on the night.</p></div>
+ </div></div></section>
+<section class="band wrap"><div style="display:grid;gap:14px;margin-bottom:48px"><span class="eb">ebe.worldwide</span><h2 style="font-size:clamp(36px,4vw,52px)">How it <span class="it" style="font-size:1.15em">works</span></h2></div>
+ <div class="how">${[['01','Every 2 to 3 months','DJ nights, artist nights, then a mix of both.'],['02','Members only','No membership, no ticket. Joining is free.'],['03','Made for creatives','For people in business and on their way there. Party and network.']].map(([n,a,b])=>`<div><span class="n">${n}</span><h3 style="font-size:24px">${a}</h3><p class="muted" style="margin:0">${b}</p></div>`).join('')}</div>
+ <div class="secH" style="margin:96px 0 28px"><h2 style="font-size:36px">Past events</h2><span class="it muted" style="font-size:22px">Photo booth gallery goes live after Event 1</span></div>
+ <div class="gall"><div style="padding:0"><img src="${IMG.event}" alt=""></div><div>PHOTO BOOTH · 02</div><div style="background:var(--sky)">PHOTO BOOTH · 03</div><div>PHOTO BOOTH · 04</div></div></section>`;},
+
+checkout:()=>{const tk=S.co==='tickets';const items=tk?[{n:'ebe.worldwide DJ Night',d:(S.tk.type==='std'?'Standard':'Late')+' entry × '+S.tk.qty,p:tkPrice()*S.tk.qty,img:'event'}]:S.cart.map(c=>({n:c.n,d:`${c.col} · ${c.size} · × ${c.q}`,p:c.p*c.q,img:c.img}));
+ const sub=items.reduce((a,b)=>a+b.p,0);const can=S.logged&&S.points>=100&&!tk;const disc=can&&S.usePts?Math.min(Math.floor(S.points/100),sub):0;const total=sub-disc;
+ if(!items.length)return `<section class="wrap band"><h1 style="font-size:56px">Your bag is empty</h1><p class="muted">Pick something you love first.</p><button class="btn b-navy" data-go="his">Shop now</button></section>`;
+ return `<section class="wrap co"><div style="display:grid;gap:28px"><div class="small muted">${tk?'Members Club':'Bag'} / Details / <b style="color:var(--navy)">Payment</b></div><h1>Checkout</h1>
+ <form id="payF" novalidate style="display:grid;gap:26px">
+ <div style="display:grid;gap:16px"><h3 style="font-size:22px">Contact</h3><div class="fld"><label for="pe">Email</label><input id="pe" type="email" value="${esc(S.member?S.member.email:'')}" placeholder="you@email.com"><div class="err"></div></div>
+ ${tk?'':`<div class="fld"><label for="pa">Delivery address</label><input id="pa" placeholder="House number, street, city, postcode"><div class="err"></div></div>`}</div>
+ <div style="display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:22px">Pay by card</h3><span class="small muted">${LOCK} Secure and encrypted</span></div>
+ <div class="fld"><label for="pc">Card number</label><div style="position:relative"><input id="pc" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="19"><span class="brands" style="position:absolute;right:12px;top:14px"><span>VISA</span><span>MC</span><span>AMEX</span></span></div><div class="err"></div></div>
+ <div class="row2"><div class="fld"><label for="px">Expiry</label><input id="px" inputmode="numeric" placeholder="MM / YY" maxlength="7"><div class="err"></div></div><div class="fld"><label for="pv">Security code</label><input id="pv" inputmode="numeric" placeholder="CVC" maxlength="4"><div class="err"></div></div></div>
+ <div class="fld"><label for="pn">Name on card</label><input id="pn" autocomplete="cc-name" value="${esc(S.member?S.member.name:'')}"><div class="err"></div></div></div>
+ ${can?`<label class="chk" style="background:var(--sky);padding:16px;border-radius:6px"><input type="checkbox" id="usePts" ${S.usePts?'checked':''}> Use my points: ${S.points.toLocaleString('en-GB')} points, ${gbp(Math.floor(S.points/100))} off</label>`:''}
+ <button class="btn b-red full" type="submit" id="payB">Pay ${gbp(total)}</button>
+ <p class="small muted" style="margin:0">Prototype: no real payment is taken. Type any card number of 12 or more digits. In the live site, payments go to Tout le monde mange through Shopify Payments.</p></form></div>
+ <aside class="sum"><h3 style="font-size:22px">Order summary</h3>${items.map(i=>`<div class="li"><div class="th"><img src="${IMG[i.img]}" alt=""></div><div><b style="font-size:14px">${esc(i.n)}</b><div class="small muted">${esc(i.d)}</div></div><b style="font-size:14px;color:var(--navy)">${gbp(i.p)}</b></div>`).join('')}
+ <div><div class="srow"><span class="muted">Subtotal</span><b>${gbp(sub)}</b></div><div class="srow"><span class="muted">${tk?'Booking fee':'Delivery'}</span><b>${tk?'£0':'To be confirmed'}</b></div>${disc?`<div class="srow"><span class="muted">Points used</span><b style="color:var(--red)">−${gbp(disc)}</b></div>`:''}<div class="srow" style="align-items:center"><b>Total</b><b style="font:400 30px Archivo Black;color:var(--navy)">${gbp(total)}</b></div></div>
+ <div class="note" style="background:var(--navy);color:#fff">${STAR.replace('#D92736','#fff')} ${S.member?`You earn ${Math.floor(total*5)} points on this order.`:'Members earn 5 points for every £1.'}</div>
+ <div class="note" style="background:#fff;color:var(--navy)">${tk?'Your e-ticket is emailed straight after payment.':'Your order confirmation is emailed straight away.'}</div></aside></section>`;},
+
+ticket:()=>{const t=S.lastTicket;if(!t)return `<section class="tkwrap"><h1 style="font-size:48px">No ticket yet</h1><button class="btn b-navy" data-go="club">Get tickets</button></section>`;
+ return `<section class="tkwrap"><div class="small" style="color:var(--navy);opacity:.6;text-align:center">Payment complete. This is the e-ticket sent by email${t.qty>1?`, one for each of your ${t.qty} tickets`:''}.</div>
+ <div class="ticket"><div class="tkt"><div style="display:grid;gap:8px"><span class="tm" style="background:#fff;color:var(--navy);font-size:11px;justify-self:start;padding:4px 6px">TM</span><span style="font:400 13px Archivo Black;letter-spacing:.16em">TOUT LE MONDE MANGE</span></div><span style="background:var(--red);font:700 11px DM Sans;letter-spacing:.16em;padding:7px 12px">E-TICKET</span></div>
+ <div class="tri" style="height:5px"><i></i><i></i><i></i></div>
+ <div class="tkb"><div><h2 style="font-size:30px">ebe.worldwide DJ Night</h2><div class="it muted" style="font-size:20px">presented by Tout le monde mange</div></div>
+ <div style="background:var(--sky);border-radius:8px;padding:18px 20px"><div class="k">MEMBER NAME</div><div style="font:400 28px Archivo Black;color:var(--navy)">${esc(t.name)}</div></div>
+ <div><div class="k">VENUE</div><div class="v">10 Below, Beckenham</div></div>
+ <div class="row2"><div><div class="k">DATE</div><div class="v">Fri 12 Feb 2027</div></div><div><div class="k">TIME</div><div class="v">${t.type==='std'?'10pm to 4am':'After midnight to 4am'}</div></div></div></div>
+ <div class="perf"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:22px 34px 26px"><span class="it" style="font-size:22px;color:var(--navy)">Everybody eats.</span><span style="display:flex;border:1px solid var(--line)"><i style="width:12px;height:18px;background:var(--blue)"></i><i style="width:12px;height:18px;background:#fff"></i><i style="width:12px;height:18px;background:var(--red)"></i></span></div></div>
+ <button class="btn b-navy" data-go="home">Back to the site</button></section>`;},
+
+login:()=>`<section class="lg"><div class="lgl"><span class="eb lt">MEMBERS CLUB REWARDS</span><h1>Shop. Earn. <span class="it">Spend it in store.</span></h1>${lcard('tilt')}
+ <div class="ck">${['Earn 5 points for every £1 you spend, online, in store and on event tickets.','Every 100 points is £1 off.','Spend them online at checkout, or show your card at the till.'].map((p,i)=>`<div><i style="font-style:normal;font-weight:700;font-size:13px">${i+1}</i>${p}</div>`).join('')}</div></div>
+ <div class="lgr"><div><h1 style="font-size:52px">Welcome back</h1><div class="it muted" style="font-size:24px">Log in to see your points and tickets.</div></div>
+ <form id="logF" novalidate style="display:grid;gap:20px"><div class="fld"><label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="you@email.com"><div class="err"></div></div>
+ <div class="fld"><label for="lp">Password</label><div style="position:relative"><input id="lp" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="lnk" id="showPw" style="position:absolute;right:14px;top:15px;color:var(--navy);font-weight:600">Show</button></div><div class="err"></div></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><label class="chk"><input type="checkbox" checked> Keep me logged in</label><button type="button" class="lnk" style="color:var(--navy);font-weight:600" id="forgot">Forgot password?</button></div>
+ <button class="btn b-red full" type="submit">Log in</button></form>
+ <div style="display:flex;align-items:center;gap:14px" class="small muted"><span style="flex:1;height:1px;background:var(--line)"></span>New here?<span style="flex:1;height:1px;background:var(--line)"></span></div>
+ <button class="btn b-out full" data-go="club">Join the club free</button><p class="small muted" style="margin:0">Prototype: any email and password will log you in to a sample account.</p></div></section>`,
+
+account:()=>{if(!S.logged)return V.login();const m=S.member;const next=Math.ceil((S.points+1)/500)*500;return `<section style="background:var(--off)"><div class="wrap" style="padding-block:56px 48px;display:grid;gap:10px"><span class="eb">MY ACCOUNT</span><div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap"><h1 style="font-size:clamp(48px,6vw,72px)">Hi, ${esc(m.name.split(' ')[0])}.</h1><span class="it muted" style="font-size:28px">Member since ${m.since}</span></div></div></section>
+ <section class="wrap acct"><nav class="side">${['Overview','Points and rewards','Orders','Tickets','My details'].map((t,i)=>`<button class="${i===0?'on':''}" data-side="${t}">${t}</button>`).join('')}<button style="color:var(--red)" data-logout>Log out</button></nav>
+ <div style="display:grid;gap:44px"><div class="r1">${lcard()}<div class="bal"><span style="font:700 11px DM Sans;letter-spacing:.16em" class="muted">YOUR POINTS</span><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><b style="font:400 56px/1 Archivo Black;color:var(--navy)">${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:26px;color:var(--red)">worth ${gbp(S.points/100)}</span></div>
+ <div class="bar"><i style="width:${Math.round((S.points%500)/500*100)}%"></i></div><span class="small muted">${next-S.points} more points until you reach ${next.toLocaleString('en-GB')}</span>
+ <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn b-navy" style="flex:1" data-showcard>Show card in store</button><button class="btn b-out" style="flex:1" data-go="his">Use points online</button></div></div></div>
+ <div style="display:grid;gap:20px" id="pr"><h2 style="font-size:28px">How points work</h2><div class="cards3">${[['Earn','5 points for every £1. Online, in store and on event tickets.'],['Spend','100 points is £1 off. Use them at checkout or at the till.'],['Bonus','500 points when you join, and 200 on your birthday.']].map(([a,b])=>`<div><span class="okc" style="width:44px;height:44px;background:var(--sky)">${STAR}</span><h3 style="font-size:20px">${a}</h3><p class="muted" style="margin:0;font-size:15px">${b}</p></div>`).join('')}</div></div>
+ <div style="display:grid;gap:12px" id="act"><h2 style="font-size:28px">Points activity</h2><table class="stack"><thead><tr><th>DATE</th><th>ACTIVITY</th><th>WHERE</th><th style="text-align:right">POINTS</th></tr></thead><tbody>${S.act.map(a=>`<tr><td>${a.d}</td><td><b>${esc(a.t)}</b></td><td>${a.w}</td><td style="text-align:right;font-weight:700;color:${a.p<0?'var(--red)':'var(--navy)'}">${a.p>0?'+':'−'}${Math.abs(a.p)}</td></tr>`).join('')}</tbody></table></div></div></section>`;},
+
+about:()=>`<section class="wrap" style="padding-block:96px 72px;display:grid;gap:28px"><span class="eb">ABOUT US</span><h1 style="font-size:clamp(64px,10.5vw,156px);letter-spacing:-.04em">Everybody eats.</h1>
+ <div class="row2" style="gap:80px"><p class="it" style="font-size:38px;line-height:1.15;color:var(--navy);margin:0">Tout le monde mange is French for “everybody eats”.</p><p class="muted" style="font-size:19px;margin:0">It's a lifestyle brand where fashion, music and community meet. When the brand wins, the people around it win too: our customers, the creatives we work with, and everyone at our events.</p></div></section>
+ <div class="wrap" style="padding-bottom:112px"><div style="height:clamp(320px,45vw,620px);position:relative"><img src="${IMG.event}" alt="ebe.worldwide event"><span class="idx" style="top:auto;bottom:24px">PHOTO · BK / THE TEAM</span></div></div>
+ <section class="quote band"><div class="wrap"><p class="it">“Providing for the people you love and care for.”</p><b style="font-size:12px;letter-spacing:.18em">BENSON KALUBI (BK), FOUNDER</b></div></section>
+ <section class="band wrap"><h2 style="font-size:clamp(36px,4vw,52px);margin-bottom:48px">What we <span class="it" style="font-size:1.15em">stand for</span></h2><div class="vals">${[['Made to last','Premium fabrics and quality craftsmanship. Core pieces you keep, not trends you replace.'],['Limited drops','Small collections with a story behind every design.'],['A club, not a customer list','Members get the drops first and the only way in to ebe.worldwide.'],['Music in the DNA','Founded by artist Benson Kalubi (BK), with roots in music and culture.']].map(([a,b],i)=>`<div><span style="font:400 44px Archivo Black;color:var(--red)">0${i+1}</span><h3 style="font-size:22px">${a}</h3><p class="muted" style="margin:0">${b}</p></div>`).join('')}</div></section>
+ <section class="strip"><div class="wrap" style="padding-block:88px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><h2 style="font-size:clamp(44px,5vw,64px)">Pull up <span class="it" style="font-size:1.15em">a chair.</span></h2><button class="btn b-red" data-go="club">Join the members club →</button></div></section>`,
+
+contact:()=>`<section class="wrap ct" style="padding-block:96px 120px"><div style="display:grid;gap:28px"><span class="eb">CONTACT</span><h1 style="font-size:clamp(64px,8vw,104px);letter-spacing:-.04em">Talk to us.</h1><div class="it muted" style="font-size:32px">We reply within 2 working days.</div>
+ <div class="cl">${[['ORDERS AND RETURNS','Orders email to be added'],['COLLABS, SPONSORSHIP AND PRESS','Business email to be added'],['INSTAGRAM','Tout le monde mange · ebe.worldwide'],['DELIVERY AND RETURNS','Returns within 14 days. Unworn, tags on.']].map(([k,v])=>`<div><div class="k" style="color:var(--mute)">${k}</div><div class="v">${v}</div></div>`).join('')}</div></div>
+ <div style="background:var(--off);padding:clamp(24px,4vw,48px)" id="cform"><h2 style="font-size:30px;margin-bottom:22px">Send a message</h2>
+ <form id="conF" novalidate style="display:grid;gap:20px"><div class="row2"><div class="fld"><label for="cn">Name</label><input id="cn" placeholder="Your name"><div class="err"></div></div><div class="fld"><label for="ce">Email</label><input id="ce" type="email" placeholder="you@email.com"><div class="err"></div></div></div>
+ <div class="fld"><label>What's it about?</label><div style="display:flex;flex-wrap:wrap;gap:8px">${['Orders','Returns','Tickets','Sponsorship','Collabs','Press'].map(t=>`<button type="button" class="chip ${S.topic===t?'on':''}" data-topic="${t}">${t}</button>`).join('')}</div></div>
+ <div class="fld"><label for="co">Order number (if you have one)</label><input id="co" placeholder="e.g. #1024"></div>
+ <div class="fld"><label for="cm">Message</label><textarea id="cm" rows="5" placeholder="How can we help?"></textarea><div class="err"></div></div>
+ <button class="btn b-red full" type="submit">Send message</button></form></div></section>`
+};
+
+const ROUTES=['home','his','hers','product','club','checkout','ticket','login','account','about','contact'];
+function render(scrollId){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='home';
+ const app=$('#app');app.innerHTML=`<div class="view">${r==='his'||r==='hers'?V.shop(r):V[r]()}</div>`;
+ document.querySelectorAll('.nl').forEach(b=>b.classList.toggle('on',b.dataset.go===r||(r==='product'&&b.dataset.go===prod(S.pid).g)));
+ updCount();if(scrollId){const el=document.getElementById(scrollId);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60);}else window.scrollTo({top:0,behavior:'instant'});
+ document.title=(r==='home'?'':r[0].toUpperCase()+r.slice(1)+' · ')+'Tout le monde mange';}
+let pendingScroll=null;
+function go(r,scroll){pendingScroll=scroll||null;if(location.hash.slice(1)===r)render(pendingScroll);else location.hash=r;}
+addEventListener('hashchange',()=>{render(pendingScroll);pendingScroll=null;});
+
+function updCount(pop){const c=$('#cnt');c.textContent=cartQty();if(pop){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),300);}}
+let tt;function toast(t,s,showBag=true){$('#tT').textContent=t;$('#tS').textContent=s;$('#toast [data-bag]').style.display=showBag?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600);}
+function addCart(x,size,col,q){const f=S.cart.find(c=>c.id===x.id&&c.size===size&&c.col===col);if(f)f.q+=q;else S.cart.push({id:x.id,n:x.n,p:x.p,img:x.img,size,col,q});save();updCount(true);toast('Added to bag',`${x.n} · ${col} · ${size}${q>1?' · × '+q:''}`);}
+function bag(open){const d=$('#drawer'),sc=$('#scrim');if(open){drawBag();d.classList.add('on');sc.classList.add('on');}else{d.classList.remove('on');sc.classList.remove('on');}}
+function drawBag(){const b=$('#bagBody'),f=$('#bagFoot');if(!S.cart.length){b.innerHTML='<div style="padding:48px 0;text-align:center;display:grid;gap:12px"><h3 style="font-size:24px">Your bag is empty</h3><p class="muted" style="margin:0">Find something you love.</p></div>';f.innerHTML='<button class="btn b-navy full" data-go="his" data-close>Shop his</button><button class="btn b-out full" data-go="hers" data-close>Shop hers</button>';return;}
+ b.innerHTML=S.cart.map((c,i)=>`<div class="bi"><div class="th"><img src="${IMG[c.img]}" alt=""></div><div style="display:grid;gap:6px;align-content:start"><b style="font-size:15px">${esc(c.n)}</b><span class="small muted">${c.col} · ${c.size}</span><div class="step"><button data-bq="${i}" data-d="-1" aria-label="Less">−</button><span>${c.q}</span><button data-bq="${i}" data-d="1" aria-label="More">+</button></div><button class="lnk" style="justify-self:start" data-rm="${i}">Remove</button></div><b style="color:var(--navy)">${gbp(c.p*c.q)}</b></div>`).join('');
+ const t=cartTotal();f.innerHTML=`<div class="note" style="background:var(--sky);color:var(--navy)">${STAR} Members earn ${t*5} points on this order</div><div style="display:flex;justify-content:space-between"><b>Subtotal</b><b style="color:var(--navy)">${gbp(t)}</b></div><div style="display:flex;justify-content:space-between" class="small"><span class="muted">Delivery</span><span class="muted">Calculated at checkout</span></div><button class="btn b-red full" data-checkout>Checkout · ${gbp(t)}</button><button class="btn b-out full" data-close>Continue shopping</button>`;}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');$('#scrim').classList.add('on');}
+function closeAll(){bag(false);$('#modal').classList.remove('on');$('#scrim').classList.remove('on');}
+function login(email){if(!S.member){S.member={name:'Amara Johnson',email:email||'amara@email.com',no:'TLMM 0042 1187',since:'December 2026'};S.points=1240;S.act=[{d:'5 Dec 2026',t:'Points spent',w:'In store',p:-435},{d:'5 Dec 2026',t:'Tracksuit',w:'In store',p:475},{d:'3 Dec 2026',t:'DJ Night tickets × 2',w:'Online',p:100},{d:'2 Dec 2026',t:'Crop polo',w:'Online',p:275},{d:'1 Dec 2026',t:'Long sleeve polo',w:'Online',p:325},{d:'1 Dec 2026',t:'Welcome bonus',w:'Members Club',p:500}];}S.logged=true;save();}
+function setErr(id,msg){const el=document.getElementById(id);if(!el)return true;const e=el.closest('.fld').querySelector('.err');if(e)e.textContent=msg||'';el.style.borderColor=msg?'var(--red)':'';return !msg;}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-prod],a');if(!t)return;const d=t.dataset;
+ if(t.id==='bagBtn'||d.bag!==undefined){$('#toast').classList.remove('on');bag(true);return;}
+ if(t.id==='acctBtn'){go(S.logged?'account':'login');return;}
+ if(d.quick){e.stopPropagation();addCart(prod(d.quick),'M','Navy',1);return;}
+ if(d.close!==undefined&&!d.go){closeAll();return;}
+ if(d.go){if(d.close!==undefined)closeAll();if(d.go==='account'&&!S.logged){go('login');return;}go(d.go,d.scroll);return;}
+ if(d.prod){S.pid=d.prod;S.sel={img:0,col:'Navy',size:'',qty:1};save();go('product');return;}
+ if(d.filter){S.filter=d.filter;save();render();return;}
+ if(d.scrollto){document.getElementById(d.scrollto)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(d.img){S.sel.img=+d.img;document.querySelectorAll('.gmain img').forEach((im,i)=>im.classList.toggle('on',i===S.sel.img));document.querySelectorAll('.thumbs button').forEach((b,i)=>b.classList.toggle('on',i===S.sel.img));return;}
+ if(d.col){S.sel.col=d.col;render();return;}
+ if(d.size){S.sel.size=d.size;document.querySelectorAll('.sizes button').forEach(b=>b.classList.toggle('on',b.dataset.size===d.size));$('#szErr').textContent='';return;}
+ if(d.pq){S.sel.qty=Math.max(1,Math.min(9,S.sel.qty+ +d.pq));t.parentElement.querySelector('span').textContent=S.sel.qty;return;}
+ if(d.add!==undefined||d.buynow!==undefined){if(!S.sel.size){$('#szErr').textContent='Pick a size first.';const z=$('.sizes');z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake');return;}addCart(prod(S.pid),S.sel.size,S.sel.col,S.sel.qty);if(d.buynow!==undefined){S.co='cart';save();go('checkout');}return;}
+ if(d.bq){const c=S.cart[+d.bq];c.q=Math.max(1,c.q+ +d.d);save();updCount(true);drawBag();return;}
+ if(d.rm){S.cart.splice(+d.rm,1);save();updCount();drawBag();return;}
+ if(d.checkout!==undefined){S.co='cart';save();closeAll();go('checkout');return;}
+ if(d.pref){S.shopPref=d.pref;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.pref===d.pref));return;}
+ if(d.tk){if(!S.member)return;S.tk.type=d.tk;save();render('step2');return;}
+ if(d.tq){if(!S.member)return;S.tk.qty=Math.max(1,Math.min(4,S.tk.qty+ +d.tq));save();render('step2');return;}
+ if(d.buytk!==undefined){S.co='tickets';save();go('checkout');return;}
+ if(d.topic){S.topic=d.topic;document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('on',b.dataset.topic===d.topic));return;}
+ if(d.showcard!==undefined){modal(`<h2 style="font-size:30px">Show this at the till</h2>${lcard()}<p class="it muted" style="font-size:20px;margin:0">Staff look you up by your member number. Points come off your bill.</p><button class="btn b-navy" data-close>Close</button>`);return;}
+ if(d.logout!==undefined){S.logged=false;save();go('home');toast('Logged out','See you soon.',false);return;}
+ if(d.side){if(d.side==='Tickets'){go('ticket');return;}if(d.side==='Points and rewards'){$('#pr').scrollIntoView({behavior:'smooth'});return;}if(d.side==='Orders'||d.side==='My details'){toast(d.side,'This section comes in the full build.',false);}return;}
+ if(t.id==='showPw'){const p=$('#lp');p.type=p.type==='password'?'text':'password';t.textContent=p.type==='password'?'Show':'Hide';return;}
+ if(t.id==='forgot'){toast('Reset link sent','Check your email (prototype).',false);return;}
+});
+$('#scrim').addEventListener('click',closeAll);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'&&e.target.matches('[data-prod]')){e.target.click();}});
+
+document.addEventListener('change',e=>{if(e.target.id==='usePts'){S.usePts=e.target.checked;save();render();}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='pc'){t.value=t.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();}if(t.id==='px'){let v=t.value.replace(/\D/g,'').slice(0,4);t.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v;}if(t.id==='pv')t.value=t.value.replace(/\D/g,'');});
+
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='joinF'){const n=$('#jn').value.trim(),em=$('#je').value.trim(),dob=$('#jd').value;let ok=setErr('jn',n.length<2?'Please add your full name.':'');ok=setErr('je',/^\S+@\S+\.\S+$/.test(em)?'':'Please add a valid email.')&&ok;
+  if(dob){const b=new Date(dob+'T00:00'),a=new Date();let age=a.getFullYear()-b.getFullYear();if(a<new Date(a.getFullYear(),b.getMonth(),b.getDate()))age--;ok=setErr('jd',age<18?'Events are 18+.':'')&&ok;}else ok=setErr('jd','Please add your date of birth.')&&ok;
+  if(!ok)return;S.member={name:n,email:em,no:'TLMM '+String(Math.floor(1000+Math.random()*8999)).padStart(4,'0')+' '+String(Math.floor(1000+Math.random()*8999)),since:new Date().toLocaleString('en-GB',{month:'long',year:'numeric'})};S.points=500;S.act=[{d:today,t:'Welcome bonus',w:'Members Club',p:500}];S.logged=true;save();render('step1');toast("You're in",'500 welcome points added. Tickets unlocked.',false);return;}
+ if(f.id==='logF'){const em=$('#le').value.trim();let ok=setErr('le',/^\S+@\S+\.\S+$/.test(em)?'':'Please add a valid email.');ok=setErr('lp',$('#lp').value.length?'':'Please add your password.')&&ok;if(!ok)return;login(em);go('account');toast('Logged in','Welcome back.',false);return;}
+ if(f.id==='conF'){let ok=setErr('cn',$('#cn').value.trim()?'':'Please add your name.');ok=setErr('ce',/^\S+@\S+\.\S+$/.test($('#ce').value.trim())?'':'Please add a valid email.')&&ok;ok=setErr('cm',$('#cm').value.trim()?'':'Please write a message.')&&ok;if(!ok)return;
+  $('#cform').innerHTML=`<div style="display:grid;gap:16px;justify-items:start"><span class="okc">${CHECK}</span><h2 style="font-size:32px">Thanks, ${esc($('#cn').value.trim().split(' ')[0])}.</h2><p class="muted" style="margin:0">Your message about ${S.topic.toLowerCase()} is in. We reply within 2 working days. (Prototype: nothing was sent.)</p><button class="btn b-out" data-go="home">Back home</button></div>`;return;}
+ if(f.id==='payF'){const tk=S.co==='tickets';let ok=setErr('pe',/^\S+@\S+\.\S+$/.test($('#pe').value.trim())?'':'Please add a valid email.');if(!tk)ok=setErr('pa',$('#pa').value.trim().length>5?'':'Please add your address.')&&ok;
+  ok=setErr('pc',$('#pc').value.replace(/\D/g,'').length>=12?'':'Please check the card number.')&&ok;ok=setErr('px',/^(0[1-9]|1[0-2]) \/ \d\d$/.test($('#px').value)?'':'Use MM / YY.')&&ok;ok=setErr('pv',/^\d{3,4}$/.test($('#pv').value)?'':'3 or 4 digits.')&&ok;ok=setErr('pn',$('#pn').value.trim()?'':'Please add the name on the card.')&&ok;if(!ok)return;
+  const b=$('#payB');b.disabled=true;b.textContent='Processing…';
+  setTimeout(()=>{if(tk){const amt=tkPrice()*S.tk.qty;S.lastTicket={name:S.member.name,qty:S.tk.qty,type:S.tk.type};const pts=amt*5;S.points+=pts;S.act.unshift({d:today,t:`DJ Night tickets × ${S.tk.qty}`,w:'Online',p:pts});S.tk={type:'std',qty:1};save();go('ticket');toast('Payment complete',`Your e-ticket is on its way. +${pts} points.`,false);}
+   else{const sub=cartTotal();const disc=S.logged&&S.usePts?Math.min(Math.floor(S.points/100),sub):0;const total=sub-disc;let pts=S.member?Math.floor(total*5):0;if(S.member){if(disc){S.points-=disc*100;S.act.unshift({d:today,t:'Points spent',w:'Online',p:-disc*100});}S.points+=pts;S.act.unshift({d:today,t:S.cart.map(c=>c.n).join(', '),w:'Online',p:pts});}
+    S.cart=[];S.usePts=false;save();updCount();go('home');modal(`<span class="okc" style="width:64px;height:64px">${CHECK}</span><h2 style="font-size:34px">Order confirmed</h2><p class="it muted" style="font-size:21px;margin:0">${S.member?`Thanks, ${esc(S.member.name.split(' ')[0])}. You earned ${pts} points.`:'Thanks for your order. Join the club next time to earn points.'} Your confirmation is on its way by email.</p>${S.member?`<button class="btn b-navy full" data-go="account" data-close>View my account</button>`:`<button class="btn b-navy full" data-go="club" data-close>Join the club</button>`}<button class="btn b-out full" data-close>Keep shopping</button>`);}},1200);}
+});
+render();
+}
+</script>
+</body>
+</html>
