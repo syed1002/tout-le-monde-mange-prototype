@@ -109,7 +109,7 @@ footer{background:var(--navy);color:#fff}
     <div><h4>HELP</h4><button data-go="contact">Delivery and returns</button><button data-go="contact">Contact us</button><button data-go="club">Members club</button><button data-go="account">My account</button></div>
     <div><h4>FOLLOW</h4><span style="display:block;padding:5px 0">Instagram · Toutlemondemange</span><span style="display:block;padding:5px 0">Instagram · ebe.wldwide</span><span style="display:block;padding:5px 0">ebe@toutlemondemange.store</span></div>
   </div>
-  <div class="wrap flegal"><span>© 2026 Toutlemondemange</span><span>Prototype for review. No real payments are taken.</span><span>Privacy policy &nbsp; Terms &nbsp; Cookies</span></div>
+  <div class="wrap flegal"><span>© 2026 Toutlemondemange</span><span>Prototype for review. No real payments are taken.</span><span><button class="lnk" style="color:#fff;opacity:1" data-go="privacy">Privacy policy</button> &nbsp; Terms &nbsp; <button class="lnk" style="color:#fff;opacity:1" data-go="privacy" data-scroll="cookies">Cookies</button></span></div>
 </footer>
 
 <style>
@@ -142,7 +142,7 @@ footer{background:var(--navy);color:#fff}
   <div class="db" id="bagBody"></div>
   <div class="df" id="bagFoot"></div>
 </aside>
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><p>We use cookies to keep you logged in and to understand how the site is used.</p><p class="small muted">Prototype wording, to be checked by someone qualified before launch.</p><div><button class="btn b-out" data-cookie="no">Reject</button><button class="btn b-navy" data-cookie="yes">Accept</button></div></div>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><p>We use cookies to keep you logged in and to understand how the site is used. <button class="lnk" style="color:var(--navy);font-weight:600" data-go="privacy" data-scroll="cookies">Read more</button></p><p class="small muted">Prototype wording, to be checked by someone qualified before launch.</p><div><button class="btn b-out" data-cookie="no">Reject</button><button class="btn b-navy" data-cookie="yes">Accept</button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"><span class="okc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span><div><b style="font-size:14px" id="tT">Added to bag</b><div class="small" style="opacity:.75" id="tS"></div></div><button data-bag>View bag →</button></div>
 
@@ -298,6 +298,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font:700 11px "DM Sa
 @media(max-width:900px){.lg,.acct,.r1,.cards3{grid-template-columns:1fr}.side{grid-auto-flow:column;overflow-x:auto}}
 .quote{background:var(--red);color:#fff;text-align:center}.quote p{font-size:clamp(40px,5.4vw,76px);line-height:1.05;max-width:1040px;margin:0 auto 24px}
 .vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.vals>div{border-top:2px solid var(--navy);padding-top:28px;display:grid;gap:12px;align-content:start}
+.legal{max-width:860px;padding-block:72px 112px;display:grid;gap:14px}.legal h1{font-size:clamp(48px,6vw,72px)}.legal h2{font-size:24px;margin-top:26px}.legal p,.legal li{color:var(--ink)}.legal .lead{font-size:19px}.legal ul{margin:0;padding-left:20px;display:grid;gap:6px}.legal table{margin:6px 0}.legal td{vertical-align:top;padding-right:16px}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(32px,6vw,96px);align-items:start}
 .cl>div{border-top:1px solid var(--line);padding:20px 0}
 @media(max-width:900px){.vals{grid-template-columns:1fr 1fr}.ct{grid-template-columns:1fr}}
@@ -486,6 +487,59 @@ about:()=>`<section class="wrap" style="padding-block:96px 72px;display:grid;gap
  <section class="band wrap"><h2 style="font-size:clamp(36px,4vw,52px);margin-bottom:48px">What we <span class="it" style="font-size:1.15em">stand for</span></h2><div class="vals">${[['Made to last','Premium fabrics and quality craftsmanship. Core pieces you keep.'],['Limited drops','Small collections with a story behind every design.'],['A club, not a customer list','Members get the drops first and the only way in to ebe.wldwide.'],['Music in the DNA','Founded by Wherezbk.']].map(([a,b],i)=>`<div><span style="font:400 44px Archivo Black;color:var(--red)">0${i+1}</span><h3 style="font-size:22px">${a}</h3><p class="muted" style="margin:0">${b}</p></div>`).join('')}</div></section>
  <section class="strip"><div class="wrap" style="padding-block:88px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><h2 style="font-size:clamp(44px,5vw,64px)">Pull up <span class="it" style="font-size:1.15em">a chair.</span></h2><button class="btn b-red" data-go="club">Join the members club →</button></div></section>`,
 
+privacy:()=>`<section class="wrap legal"><span class="eb">PRIVACY POLICY</span><h1>Your privacy</h1><p class="muted small">Last updated 9 December 2026. Draft for review before launch.</p>
+<p class="lead">This policy explains what personal information Toutlemondemange collects when you shop, join the Members Club, buy ebe.wldwide tickets or contact us, why we collect it, and the choices and rights you have.</p>
+<h2>1. Who we are</h2><p>Toutlemondemange is a London clothing brand. We also run ebe.wldwide, our members only event series. We are the "controller" of your personal information, which means we decide how and why it is used.</p>
+<ul><li><b>Business:</b> registered name and address to be added</li><li><b>Email:</b> ebe@toutlemondemange.store</li><li><b>ICO registration number:</b> to be added</li></ul><p>If you have any question about this policy or your information, email us and we will reply within one month.</p>
+<h2>2. What we collect</h2><p>We only collect what we need. Most of it comes straight from you.</p>
+<table><tr><th>INFORMATION</th><th>WHEN WE COLLECT IT</th></tr>
+<tr><td>Name, email address, password (stored encrypted)</td><td>When you create an account or join the Members Club</td></tr>
+<tr><td>Date of birth</td><td>When you join, to check who can buy event tickets</td></tr>
+<tr><td>Instagram handle and shopping preference (optional)</td><td>When you join, if you choose to add them</td></tr>
+<tr><td>Delivery address and phone number</td><td>When you place an order</td></tr>
+<tr><td>Order history and returns</td><td>When you shop with us</td></tr>
+<tr><td>Payment details</td><td>When you pay. Card details go straight to our payment provider. We never see or store your full card number.</td></tr>
+<tr><td>Points balance and activity</td><td>When you earn or use points</td></tr>
+<tr><td>Ticket holder names and your guest's member email</td><td>When you buy event tickets</td></tr>
+<tr><td>Messages you send us</td><td>When you use the contact form or email us</td></tr>
+<tr><td>Device and usage information, such as IP address, browser and pages visited</td><td>When you visit the site, through cookies (see section 6)</td></tr></table>
+<p>We don't collect special category information, such as health or religious beliefs.</p>
+<h2>3. Why we use it</h2><p>The law says we need a reason, called a "lawful basis", for each use.</p>
+<table><tr><th>WHAT WE DO</th><th>LAWFUL BASIS</th></tr>
+<tr><td>Take payment, deliver orders, handle returns and refunds</td><td>Contract: we need it to do what you asked</td></tr>
+<tr><td>Run your account, membership and points</td><td>Contract</td></tr>
+<tr><td>Issue event tickets in the holder's name and check them at the door</td><td>Contract</td></tr>
+<tr><td>Check your age so only people aged 18 or over can buy event tickets</td><td>Legal obligation and legitimate interests: keeping our events legal and safe</td></tr>
+<tr><td>Answer your messages</td><td>Legitimate interests: helping our customers</td></tr>
+<tr><td>Send you news about drops and events</td><td>Consent: only if you tick the box, and you can stop any time</td></tr>
+<tr><td>Keep the site secure and prevent fraud</td><td>Legitimate interests</td></tr>
+<tr><td>Keep tax and accounting records</td><td>Legal obligation</td></tr>
+<tr><td>Understand how the site is used, to improve it</td><td>Legitimate interests, or consent where the law requires it</td></tr></table>
+<p>We don't make fully automatic decisions about you that have a legal or similarly significant effect. The only automatic check is the age check for tickets, and you can contact us if you think it got your age wrong.</p>
+<h2>4. Members, under 18s, tickets and points</h2>
+<p><b>Under 18s.</b> You can join the Members Club from age 16 to shop drops and earn points. Our events are 18+, so we use the date of birth you give us to stop under 18s from buying tickets. We don't send under 18s marketing about events.</p>
+<p><b>Event tickets.</b> Each ticket is issued in the name of the person attending. We share the guest list with door staff on the night so they can check names against photo ID. We don't keep copies of ID.</p>
+<p><b>Guests.</b> A member can buy one extra ticket for a guest who is also a member. You give us your guest's name and member email, and we use them only to check their membership and issue their ticket. Please tell your guest you are sharing their details with us.</p>
+<p><b>Points.</b> We keep a record of the points you earn and use so we can run the scheme. Points are added after the 14 day returns window and expire after 12 months without a purchase.</p>
+<h2>5. Marketing emails</h2><p>We only send you news about drops and events if you tick the box when you join. Every email has an unsubscribe link, and you can also email us to stop. We still send emails you need, such as order confirmations, e-tickets and account messages.</p>
+<h2 id="cookies">6. Cookies</h2><p>Cookies are small files saved on your device. We use them in three ways:</p>
+<table><tr><th>TYPE</th><th>WHAT IT DOES</th><th>DO WE ASK FIRST?</th></tr>
+<tr><td>Strictly necessary</td><td>Keeps your bag, login and checkout working, and keeps the site secure</td><td>No, the site can't work without them</td></tr>
+<tr><td>Statistics</td><td>Counts visits so we can improve the site, using combined figures only</td><td>No, but you can turn them off in the cookie banner</td></tr>
+<tr><td>Marketing</td><td>Lets platforms such as Instagram show you our ads</td><td>Yes, only if you click Accept</td></tr></table>
+<p>You can change your choice at any time. <button class="lnk" style="color:var(--navy);font-weight:600" data-cookieset>Change cookie settings</button>. Visitors in the EU are asked before any statistics cookies are set.</p>
+<h2>7. Who we share it with</h2><p>We never sell your information. We only share it with trusted providers who help us run the business, and only what they need:</p>
+<ul><li><b>Shopify</b>, which runs our online store, accounts and checkout</li><li><b>Shopify Payments</b> and its card processors, to take payments</li><li><b>Delivery companies</b>, to send your order</li><li><b>Our email tool</b>, to send account emails and, if you agreed, news</li><li><b>Our loyalty and members apps</b>, to run points and members only tickets</li><li><b>Door staff at our events</b>, who see the guest list only</li><li><b>Our accountant and HMRC</b>, for tax records</li><li><b>The police or other authorities</b>, only where the law requires it</li></ul>
+<h2>8. International transfers</h2><p>Some of our providers, including Shopify, may store or access information outside the UK, for example in Canada, Ireland or the United States. When that happens, we make sure it is protected by UK approved safeguards, such as adequacy regulations or the UK International Data Transfer Agreement.</p>
+<h2>9. How long we keep it</h2><table><tr><th>INFORMATION</th><th>HOW LONG</th></tr>
+<tr><td>Orders and payment records</td><td>6 years, for tax and accounting law</td></tr><tr><td>Your account and points</td><td>Until you close your account, or 2 years after your last activity</td></tr><tr><td>Event guest lists</td><td>Deleted 30 days after the event, unless needed for a safety issue</td></tr><tr><td>Contact form messages</td><td>2 years</td></tr><tr><td>Marketing list</td><td>Until you unsubscribe</td></tr></table>
+<h2>10. Keeping it safe</h2><p>Our site uses encrypted connections (HTTPS). Passwords are stored encrypted, card payments are handled by our payment provider, and only people who need access to your information can see it.</p>
+<h2>11. Your rights</h2><p>You have the right to:</p><ul><li><b>Access</b> a copy of the information we hold about you</li><li><b>Correct</b> information that is wrong or incomplete</li><li><b>Delete</b> your information, where we no longer have a reason to keep it</li><li><b>Restrict</b> how we use it in some cases</li><li><b>Object</b> to us using it based on legitimate interests, and to direct marketing at any time</li><li><b>Move</b> your information to another provider</li><li><b>Withdraw consent</b> at any time, where we rely on consent</li></ul>
+<p>To use any of these rights, email ebe@toutlemondemange.store. It's free, and we reply within one month. We may ask you to confirm who you are first.</p>
+<h2>12. Complaints</h2><p>If you're unhappy with how we use your information, please email us first and we'll put it right. If you're still not happy, you can complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk">ico.org.uk</a> or on 0303 123 1113. If you live in the EU, you can also contact your local data protection authority.</p>
+<h2>13. Changes to this policy</h2><p>We may update this policy from time to time. The date at the top shows when it last changed. If we make a big change, we'll tell members by email.</p></section>
+`,
+
 contact:()=>`<section class="wrap ct" style="padding-block:96px 120px"><div style="display:grid;gap:28px"><span class="eb">CONTACT</span><h1 style="font-size:clamp(64px,8vw,104px);letter-spacing:-.04em">Talk to us.</h1><div class="it muted" style="font-size:32px">We reply within 2 working days.</div>
  <div class="cl">${[['ORDERS AND RETURNS','ebe@toutlemondemange.store'],['COLLABS, SPONSORSHIP AND PRESS','ebe@toutlemondemange.store'],['INSTAGRAM','Toutlemondemange · ebe.wldwide'],['DELIVERY AND RETURNS','Returns within 14 days. Unworn, tags on.']].map(([k,v])=>`<div><div class="k" style="color:var(--mute)">${k}</div><div class="v">${v}</div></div>`).join('')}</div></div>
  <div style="background:var(--off);padding:clamp(24px,4vw,48px)" id="cform"><h2 style="font-size:30px;margin-bottom:22px">Send a message</h2>
@@ -496,7 +550,7 @@ contact:()=>`<section class="wrap ct" style="padding-block:96px 120px"><div styl
  <button class="btn b-red full" type="submit">Send message</button></form></div></section>`
 };
 
-const ROUTES=['home','his','hers','product','club','checkout','ticket','login','account','about','contact'];
+const ROUTES=['home','his','hers','product','club','checkout','ticket','login','account','about','contact','privacy'];
 function render(scrollId){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='home';
  const app=$('#app');app.innerHTML=`<div class="view">${r==='his'||r==='hers'?V.shop(r):V[r]()}</div>`;
  document.querySelectorAll('.nl').forEach(b=>b.classList.toggle('on',b.dataset.go===r||(r==='product'&&b.dataset.go===prod(S.pid).g)));
@@ -543,6 +597,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-pro
  if(d.verify!==undefined){if(S.member&&!S.member.verified){S.member.verified=true;S.points+=50;S.act.unshift({d:today,t:'Welcome bonus, email verified',p:50});save();closeAll();render();toast('Email verified','50 welcome points added.',false);}return;}
  if(d.release!==undefined){S.points+=S.pending;S.pending=0;S.act.forEach(a=>a.pend=false);save();render();toast('Points added','Your pending points are now in your balance.',false);return;}
  if(d.applycode!==undefined){if(S.code){S.code='';save();render();return;}const v=$('#dc').value.trim().toUpperCase();if(v==='EBE'){S.code='EBE';save();render();toast('Code applied','EBE event code.',false);}else{$('#dcErr').textContent=v?"That code isn't valid.":'Type a code first.';}return;}
+ if(d.cookieset!==undefined){$('#cookie').classList.add('on');return;}
  if(d.cookie){S.cookie=d.cookie;save();$('#cookie').classList.remove('on');return;}
  if(d.topic){S.topic=d.topic;document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('on',b.dataset.topic===d.topic));return;}
   if(d.logout!==undefined){S.logged=false;save();go('home');toast('Logged out','See you soon.',false);return;}
