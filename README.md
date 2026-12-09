@@ -1,6 +1,6 @@
-# Tout le monde mange · website prototype
+# Toutlemondemange · website prototype
 
-A clickable prototype of the Tout le monde mange website: His and Hers shop, product pages, basket and checkout, the Members Club with members only event tickets, e-tickets, login and loyalty points.
+A clickable prototype of the Toutlemondemange website: His and Hers shop, product pages, basket and checkout, the Members Club with members only event tickets, e-tickets, login and loyalty points.
 
 **Live link:** https://syed1002.github.io/tout-le-monde-mange-prototype/
 
@@ -12,7 +12,7 @@ A clickable prototype of the Tout le monde mange website: His and Hers shop, pro
 
 ## Good to know
 
-- This is a prototype for review. No real payments are taken. Any card number of 12 or more digits works.
+- This is a prototype for review. No real payments are taken. Any card number of 12 or more digits works. Ticket sales show "coming soon"; use the "preview" link on the Members Club page to try them.
 - Any email and password logs you in to a sample account.
 - Your basket and points are saved in your own browser only.
 - Photos are placeholders made for the prototype.
