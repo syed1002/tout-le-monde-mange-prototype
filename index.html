@@ -8,16 +8,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"MF";src:url(fonts/mirai-futura.woff2) format("woff2");font-display:swap}
 /* VOICE: confident London streetwear label, warm and community led
    IDEA: a clothing tag and a club membership card in one brand world
    PICTURE: campaign photography in big split panels, the loyalty card, the e-ticket
-   COLOUR and TYPE: white field, deep navy, signal red, bright blue accent; Archivo Black, Instrument Serif italic, DM Sans
+   COLOUR and TYPE: white field, deep navy, signal red, bright blue accent; MF, Instrument Serif italic, DM Sans
    LAYOUT: full width bands, 1280px content, sticky header, drawer basket */
 :root{color-scheme:light;--navy:#0B1B4A;--red:#D92736;--red2:#B01726;--blue:#1F4ABC;--sky:#EAEFFA;--off:#F6F7FA;--ink:#0B122A;--mute:#5F6B85;--line:#E2E6EF;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:140px}
 body{margin:0;background:var(--w);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;color:var(--navy);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{font-family:"MF",Georgia,serif;font-weight:400;color:var(--navy);margin:0;line-height:1.05;letter-spacing:0;text-wrap:balance}
 .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
 .wrap{max-width:1440px;margin:0 auto;padding-inline:max(5vw,16px)}
 .band{padding-block:clamp(48px,7vw,112px)}
@@ -61,8 +62,8 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);bac
 .nl{background:none;border:0;padding:6px 0;white-space:nowrap;flex:none;font:600 13px "DM Sans";letter-spacing:.14em;color:var(--navy);text-transform:uppercase;text-decoration:underline 2px transparent;text-underline-offset:6px;transition:.2s}
 .nl:hover,.nl.on{color:var(--red);text-decoration-color:var(--red)}
 .logo{display:grid;justify-items:center;gap:7px;background:none;border:0;color:var(--navy)}
-.tm{background:var(--navy);color:#fff;font:400 14px "Archivo Black";letter-spacing:.05em;padding:6px 8px}
-.wm{font:400 clamp(14px,1.6vw,19px) "Archivo Black";letter-spacing:.16em}
+.tm{background:var(--navy);color:#fff;font:400 14px "MF";letter-spacing:.05em;padding:6px 8px}
+.wm{font:400 clamp(20px,2.2vw,30px)/1 "MF";letter-spacing:.06em}.tml{height:40px;width:auto;display:block}
 .ib{position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--navy);border-radius:50%}
 .ib:hover{background:var(--sky)}
 .cnt{position:absolute;top:4px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 11px/19px "DM Sans";text-align:center;transition:transform .3s}
@@ -76,7 +77,7 @@ nav.main .nl.mc::before{content:"";display:inline-block;width:6px;height:6px;bor
 <header class="top">
   <div class="wrap hrow">
     <div class="hl"><button class="nl" data-go="his">His</button><button class="nl" data-go="hers">Hers</button></div>
-    <button class="logo" data-go="home" aria-label="Toutlemondemange home"><span class="tm">TM</span><span class="wm">TOUTLEMONDEMANGE</span></button>
+    <button class="logo" data-go="home" aria-label="Toutlemondemange home"><img class="tml" src="img/logo-navy.png" alt="TM logo"><span class="wm">TOUTLEMONDEMANGE</span></button>
     <div class="hr">
       <button class="ib" id="acctBtn" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
       <button class="ib" id="bagBtn" aria-label="Open bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cnt">0</span></button>
@@ -104,12 +105,12 @@ footer{background:var(--navy);color:#fff}
 <footer>
   <div class="tri"><i></i><i></i><i></i></div>
   <div class="wrap fgrid">
-    <div><span class="tm" style="background:#fff;color:var(--navy)">TM</span><div class="wm" style="margin-top:10px">TOUTLEMONDEMANGE</div><div class="ftag it">Providing for the people you love and care for.</div></div>
+    <div><img src="img/logo-white.png" alt="TM logo" style="height:56px;width:auto;display:block"><div class="wm" style="margin-top:14px">TOUTLEMONDEMANGE</div><div class="ftag it">Providing for the people you love and care for.</div></div>
     <div><h4>SHOP</h4><button data-go="his">His</button><button data-go="hers">Hers</button><button data-go="his" data-scroll="sizes">Size guide</button></div>
-    <div><h4>HELP</h4><button data-go="contact">Delivery and returns</button><button data-go="contact">Contact us</button><button data-go="club">Members club</button><button data-go="account">My account</button></div>
-    <div><h4>FOLLOW</h4><span style="display:block;padding:5px 0">Instagram · Toutlemondemange</span><span style="display:block;padding:5px 0">Instagram · ebe.wldwide</span><span style="display:block;padding:5px 0">ebe@toutlemondemange.store</span></div>
+    <div><h4>HELP</h4><button data-go="delivery">Delivery and returns</button><button data-go="contact">Contact us</button><button data-go="club">Members club</button><button data-go="account">My account</button></div>
+    <div><h4>FOLLOW</h4><span style="display:block;padding:5px 0">Instagram · Toutlemondemange</span><span style="display:block;padding:5px 0">Instagram · ebe.wldwide</span><span style="display:block;padding:5px 0">info@toutlemondemange.store</span></div>
   </div>
-  <div class="wrap flegal"><span>© 2026 Toutlemondemange</span><span>Prototype for review. No real payments are taken.</span><span><button class="lnk" style="color:#fff;opacity:1" data-go="privacy">Privacy policy</button> &nbsp; Terms &nbsp; <button class="lnk" style="color:#fff;opacity:1" data-go="privacy" data-scroll="cookies">Cookies</button></span></div>
+  <div class="wrap flegal"><span>© 2026 Toutlemondemange</span><span>Prototype for review. No real payments are taken.</span><span><button class="lnk" style="color:#fff;opacity:1" data-go="privacy">Privacy policy</button> &nbsp; <button class="lnk" style="color:#fff;opacity:1" data-go="delivery">Delivery and returns</button> &nbsp; <button class="lnk" style="color:#fff;opacity:1" data-cookieset>Cookie settings</button></span></div>
 </footer>
 
 <style>
@@ -142,7 +143,9 @@ footer{background:var(--navy);color:#fff}
   <div class="db" id="bagBody"></div>
   <div class="df" id="bagFoot"></div>
 </aside>
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><p>We use cookies to keep you logged in and to understand how the site is used. <button class="lnk" style="color:var(--navy);font-weight:600" data-go="privacy" data-scroll="cookies">Read more</button></p><p class="small muted">Prototype wording, to be checked by someone qualified before launch.</p><div><button class="btn b-out" data-cookie="no">Reject</button><button class="btn b-navy" data-cookie="yes">Accept</button></div></div>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie settings"><p><b>Cookies.</b> We use essential cookies to make the site work and analytics cookies to improve it. Advertising cookies stay off unless you agree. <button class="lnk" style="color:var(--navy);font-weight:600" data-go="privacy" data-scroll="cookies">Read more</button></p>
+<div id="cset" style="display:none;gap:10px"><label class="chk"><input type="checkbox" checked disabled> Essential (always on)</label><label class="chk"><input type="checkbox" id="ckA" checked> Analytics</label><label class="chk"><input type="checkbox" id="ckM"> Advertising</label><button class="btn b-navy" data-cookiesave>Save my choices</button></div>
+<div id="cbtns"><button class="btn b-out" data-cookieopen>Settings</button><button class="btn b-out" data-cookie="basic">Reject ads</button><button class="btn b-navy" data-cookie="all">Accept all</button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"><span class="okc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span><div><b style="font-size:14px" id="tT">Added to bag</b><div class="small" style="opacity:.75" id="tS"></div></div><button data-bag>View bag →</button></div>
 
@@ -153,7 +156,7 @@ footer{background:var(--navy);color:#fff}
 .panel img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.panel:hover img{transform:scale(1.04)}
 .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(11,27,74,.88))}
 .pc{position:absolute;left:clamp(20px,3vw,44px);bottom:clamp(24px,3vw,48px);right:20px;z-index:1;color:#fff;display:grid;gap:16px;justify-items:start}
-.pc .big{font:400 clamp(72px,9vw,132px)/.9 "Archivo Black";letter-spacing:-.02em}
+.pc .big{font:400 clamp(72px,9vw,132px)/.9 "MF";letter-spacing:-.02em}
 .pc .it{font-size:clamp(22px,2.2vw,30px)}
 .idx{position:absolute;left:24px;top:24px;z-index:1;background:#fff;color:var(--navy);font:700 11px "DM Sans";letter-spacing:.14em;padding:7px 12px}
 .strip{background:var(--navy);color:#fff}
@@ -164,7 +167,7 @@ footer{background:var(--navy);color:#fff}
 .evc{background:#fff;color:var(--ink)}
 .evi{position:relative;height:300px}
 .date{position:absolute;left:20px;top:20px;background:var(--red);color:#fff;text-align:center;padding:10px 14px;font:700 11px "DM Sans";letter-spacing:.14em}
-.date b{display:block;font:400 30px/1 "Archivo Black";letter-spacing:0}
+.date b{display:block;font:400 30px/1 "MF";letter-spacing:0}
 .evb{padding:30px 32px 32px;display:grid;gap:18px}
 .kv{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:13px 0;font-size:15px}
 .kv span:first-child{font:700 11px "DM Sans";letter-spacing:.14em;color:var(--mute);padding-top:3px}
@@ -182,16 +185,16 @@ footer{background:var(--navy);color:#fff}
 .cat{font:600 11px "DM Sans";letter-spacing:.12em;color:var(--red)}
 .cn{font-weight:600;font-size:17px}.cp{font-weight:600;font-size:17px;color:var(--navy);white-space:nowrap}
 .marq{background:var(--red);color:#fff;overflow:hidden;padding:24px 0;white-space:nowrap}
-.marq div{display:inline-flex;gap:36px;align-items:center;font:400 34px "Archivo Black";animation:mq 28s linear infinite}
+.marq div{display:inline-flex;gap:36px;align-items:center;font:400 34px "MF";animation:mq 28s linear infinite}
 .marq i{width:10px;height:10px;border-radius:50%;background:#fff;display:inline-block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .panel.block{height:min(68vh,620px);min-height:380px;display:grid;place-items:center;text-align:center}.panel.block::after{display:none}
-.panel.block .big{font:400 clamp(84px,12vw,190px)/1 "Archivo Black";color:#fff;letter-spacing:-.02em;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.panel.block:hover .big{transform:scale(1.06)}
+.panel.block .big{font:400 clamp(84px,12vw,190px)/1 "MF";color:#fff;letter-spacing:-.02em;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.panel.block:hover .big{transform:scale(1.06)}
 .poster{background:var(--red);color:#fff;padding:clamp(24px,3vw,40px);display:grid;gap:24px;min-height:440px;align-content:space-between;position:relative;overflow:hidden;box-shadow:0 24px 48px -16px rgba(0,0,0,.35)}
 .poster::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
 .ptag{justify-self:start;background:#fff;color:var(--navy);font:700 11px "DM Sans";letter-spacing:.16em;padding:7px 12px}
-.pt{font:400 clamp(40px,4.4vw,64px)/.95 "Archivo Black";letter-spacing:-.02em}
-.cookie{position:fixed;left:16px;bottom:16px;z-index:75;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:0 16px 40px rgba(11,27,74,.18);display:none;gap:12px;font-size:14px}.cookie.on{display:grid}.cookie p{margin:0}.cookie div{display:flex;gap:10px}.cookie .btn{min-height:44px;flex:1}
+.pt{font:400 clamp(40px,4.4vw,64px)/.95 "MF";letter-spacing:-.02em}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:75;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:0 16px 40px rgba(11,27,74,.18);display:none;gap:12px;font-size:14px}.cookie.on{display:grid}.cookie p{margin:0}.cookie #cbtns{display:flex;gap:8px;flex-wrap:wrap}.cookie #cset{display:grid}.cookie .btn{min-height:44px;flex:1}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.panel.block{height:42vh}.panel{height:70vh}.sgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 /* shop */
@@ -248,13 +251,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font:700 11px "DM Sa
 .opt.on{border:2px solid var(--navy)}
 .opt .r{display:flex;justify-content:space-between;align-items:center}
 .rad{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}.opt.on .rad{border-color:var(--navy)}.opt.on .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy)}
-.price{font:400 24px "Archivo Black";color:var(--navy)}
+.price{font:400 24px "MF";color:var(--navy)}
 .locked{opacity:.4;pointer-events:none;filter:grayscale(.3)}
 .tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
-.tot b{font:400 32px "Archivo Black";color:var(--navy)}
+.tot b{font:400 32px "MF";color:var(--navy)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .how>div{border-top:2px solid var(--navy);padding-top:28px;display:grid;gap:10px}
-.how .n{font:400 48px "Archivo Black";color:var(--red)}
+.how .n{font:400 48px "MF";color:var(--red)}
 .gall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.gall>div{height:300px;background:var(--off);display:flex;align-items:end;padding:18px;font:700 11px "DM Sans";letter-spacing:.14em;color:#8a93ab}
 @media(max-width:900px){.chg,.steps,.how{grid-template-columns:1fr}.chimg{height:320px}.gall{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.opts{grid-template-columns:1fr}}
@@ -284,9 +287,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font:700 11px "DM Sa
 .lgr{padding:clamp(40px,6vw,112px) clamp(20px,6vw,96px);display:grid;gap:22px;align-content:start}
 .lcard{width:min(420px,100%);aspect-ratio:420/264;border-radius:18px;background:radial-gradient(circle at 0 0,rgba(31,74,188,.75),transparent 55%),var(--navy);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 44px -12px rgba(11,27,74,.55);padding:6% 6% 0;display:grid;grid-template-rows:auto 1fr auto;font-family:"DM Sans"}
 .lcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--blue) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
-.lcard .lt{display:flex;justify-content:space-between;align-items:center;font:400 10px "Archivo Black";letter-spacing:.16em}
+.lcard .lt{display:flex;justify-content:space-between;align-items:center;font:400 15px "MF";letter-spacing:.06em}.lcard .lt>span:first-child{display:flex;align-items:center;gap:8px}
 .lcard .lt small{font:700 9px "DM Sans";letter-spacing:.18em;opacity:.7}
-.lcard .lp{align-self:center}.lcard .lp b{display:block;font:400 clamp(30px,4vw,46px)/1 "Archivo Black"}
+.lcard .lp{align-self:center}.lcard .lp b{display:block;font:400 clamp(30px,4vw,46px)/1 "MF"}
 .lcard .lb{display:flex;justify-content:space-between;padding-bottom:9%;font:700 13px "DM Sans";letter-spacing:.1em}.lcard .lb small{display:block;font-size:8px;letter-spacing:.18em;opacity:.55;margin-bottom:3px}
 .tilt{transform:rotate(-4deg)}
 .acct{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:48px 112px}
@@ -350,7 +353,7 @@ const LOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="
 const card=(x,quick=true)=>`<article class="card" data-prod="${x.id}" tabindex="0" aria-label="${esc(x.n)}">
  <div class="ci"><img src="${IMG[x.img]}" alt="" loading="lazy">${x.tag?`<span class="tag">${x.tag}</span>`:''}${quick?`<button class="btn b-navy qa" data-quick="${x.id}">Quick add · M</button>`:''}</div>
  <div class="cmeta"><div><div class="cat">${x.g.toUpperCase()} · ${x.c.toUpperCase()}</div><div class="cn">${esc(x.n)}</div></div><div class="cp">${gbp(x.p)}</div></div></article>`;
-const lcard=(cls='')=>{const m=S.member||{name:'Your name',no:'TLMM 0000 0000'};return `<div class="lcard ${cls}"><div class="lt"><span><span class="tm" style="background:#fff;color:var(--navy);font-size:9px;padding:3px 5px">TM</span> &nbsp;TOUTLEMONDEMANGE</span><small>MEMBERS CARD</small></div><div class="lp"><small style="font:700 9px DM Sans;letter-spacing:.18em;opacity:.6">POINTS</small><b>${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:18px;opacity:.85">${S.points>=500?'Reward ready: 50% off one item':(500-S.points)+' points to your reward'}</span></div><div class="lb"><span><small>MEMBER</small>${esc(m.name.toUpperCase())}</span><span style="text-align:right"><small>MEMBER NO.</small>${m.no}</span></div></div>`;};
+const lcard=(cls='')=>{const m=S.member||{name:'Your name',no:'TLMM 0000 0000'};return `<div class="lcard ${cls}"><div class="lt"><span><img src="img/logo-white.png" alt="" style="height:26px;width:auto">TOUTLEMONDEMANGE</span><small>MEMBERS CARD</small></div><div class="lp"><small style="font:700 9px DM Sans;letter-spacing:.18em;opacity:.6">POINTS</small><b>${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:18px;opacity:.85">${S.points>=500?'Reward ready: 50% off one item':(500-S.points)+' points to your reward'}</span></div><div class="lb"><span><small>MEMBER</small>${esc(m.name.toUpperCase())}</span><span style="text-align:right"><small>MEMBER NO.</small>${m.no}</span></div></div>`;};
 
 const V={
 home:()=>`<section class="hero">
@@ -404,7 +407,7 @@ club:()=>{const m=S.member,t=S.tk,open=ticketsOpen(),ad=m&&m.adult;
   <div class="fld"><label>I mostly shop</label><div class="seg">${['His','Hers','Both'].map(o=>`<button type="button" class="${S.shopPref===o?'on':''}" data-pref="${o}">${o.toUpperCase()}</button>`).join('')}</div></div>
   <label class="chk"><input type="checkbox" id="jc" checked> Email me about drops and events. I can unsubscribe any time.</label>
   <button class="btn b-red full" type="submit">Join free</button></form>
-  <div class="small muted">Under 18? You can still join for drops and points. <b style="color:var(--red);border:1px solid var(--red);padding:1px 5px;border-radius:2px">18+</b> Events are 18+, with photo ID checked at the door.</div>`;
+  <div class="small muted">Aged 16 or 17? You can join for drops and points. <b style="color:var(--red);border:1px solid var(--red);padding:1px 5px;border-radius:2px">18+</b> Events are 18+, with photo ID checked at the door.</div>`;
  const badge=!open?['COMING SOON','var(--sky)','var(--navy)']:!m?['LOCKED','var(--sky)','var(--navy)']:!ad?['18+ ONLY','var(--sky)','var(--navy)']:['UNLOCKED','var(--red)','#fff'];
  const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="sn" style="color:var(--navy)"><i style="background:var(--navy)">2</i>STEP 2 · MEMBERS ONLY</div><span class="lock" style="background:${badge[1]};color:${badge[2]}">${LOCK} ${badge[0]}</span></div>
   <div><h3 style="font-size:36px">First ebe.wldwide DJ Night</h3><div class="it muted" style="font-size:22px">${open?'Date, time and venue to be announced':'Coming soon'}</div></div>`;
@@ -445,16 +448,16 @@ checkout:()=>{const tk=S.co==='tickets';const q=quote();const {items,sub,canR,rU
  <button class="btn b-red full" type="submit" id="payB">Pay ${gbp(total)}</button>
  <p class="small muted" style="margin:0">Prototype: no real payment is taken. Type any card number of 12 or more digits. In the live site, payments go to Toutlemondemange through Shopify Payments.</p></form></div>
  <aside class="sum"><h3 style="font-size:22px">Order summary</h3>${items.map(i=>`<div class="li"><div class="th"><img src="${IMG[i.img]}" alt=""></div><div><b style="font-size:14px">${esc(i.n)}</b><div class="small muted">${esc(i.d)}</div></div><b style="font-size:14px;color:var(--navy)">${gbp(i.p)}</b></div>`).join('')}
- <div><div class="srow"><span class="muted">Subtotal</span><b>${gbp(sub)}</b></div><div class="srow"><span class="muted">${tk?'Booking fee':'Delivery'}</span><b>${tk?'£0':'To be confirmed'}</b></div>${rDisc?`<div class="srow"><span class="muted">Reward: 50% off one item</span><b style="color:var(--red)">−${gbp(rDisc)}</b></div>`:''}${cDisc?`<div class="srow"><span class="muted">Code EBE</span><b style="color:var(--red)">−${gbp(cDisc)}</b></div>`:''}<div class="srow" style="align-items:center"><b>Total</b><b style="font:400 30px Archivo Black;color:var(--navy)">${gbp(total)}</b></div></div>
+ <div><div class="srow"><span class="muted">Subtotal</span><b>${gbp(sub)}</b></div><div class="srow"><span class="muted">${tk?'Booking fee':'Delivery'}</span><b>${tk?'£0':'To be confirmed'}</b></div>${rDisc?`<div class="srow"><span class="muted">Reward: 50% off one item</span><b style="color:var(--red)">−${gbp(rDisc)}</b></div>`:''}${cDisc?`<div class="srow"><span class="muted">Code EBE</span><b style="color:var(--red)">−${gbp(cDisc)}</b></div>`:''}<div class="srow" style="align-items:center"><b>Total</b><b style="font:400 30px MF;color:var(--navy)">${gbp(total)}</b></div></div>
  <div class="note" style="background:var(--navy);color:#fff">${STAR.replace('#D92736','#fff')} ${ptsNote}</div>
  <div class="note" style="background:#fff;color:var(--navy)">${tk?'Each e-ticket is emailed straight after payment, in its holder\'s name.':'Your order confirmation is emailed straight away.'}</div></aside></section>`;},
 
 ticket:()=>{const t=S.lastTicket;if(!t)return `<section class="tkwrap"><h1 style="font-size:48px">No ticket yet</h1><button class="btn b-navy" data-go="club">Members Club</button></section>`;
  return `<section class="tkwrap"><div class="small" style="color:var(--navy);opacity:.6;text-align:center">Payment complete. ${t.names.length>1?'Each ticket is emailed in its holder\'s name.':'This is the e-ticket sent by email.'}</div>
- ${t.names.map(n=>`<div class="ticket"><div class="tkt"><div style="display:grid;gap:8px"><span class="tm" style="background:#fff;color:var(--navy);font-size:11px;justify-self:start;padding:4px 6px">TM</span><span style="font:400 13px Archivo Black;letter-spacing:.16em">TOUTLEMONDEMANGE</span></div><span style="background:var(--red);font:700 11px DM Sans;letter-spacing:.16em;padding:7px 12px">E-TICKET</span></div>
+ ${t.names.map(n=>`<div class="ticket"><div class="tkt"><div style="display:grid;gap:8px"><img src="img/logo-white.png" alt="TM logo" style="height:40px;width:auto;justify-self:start"><span style="font:400 13px MF;letter-spacing:.16em">TOUTLEMONDEMANGE</span></div><span style="background:var(--red);font:700 11px DM Sans;letter-spacing:.16em;padding:7px 12px">E-TICKET</span></div>
  <div class="tri" style="height:5px"><i></i><i></i><i></i></div>
  <div class="tkb"><div><h2 style="font-size:30px">First ebe.wldwide DJ Night</h2><div class="it muted" style="font-size:20px">presented by Toutlemondemange</div></div>
- <div style="background:var(--sky);border-radius:8px;padding:18px 20px"><div class="k">MEMBER NAME</div><div style="font:400 28px Archivo Black;color:var(--navy)">${esc(n)}</div></div>
+ <div style="background:var(--sky);border-radius:8px;padding:18px 20px"><div class="k">MEMBER NAME</div><div style="font:400 28px MF;color:var(--navy)">${esc(n)}</div></div>
  <div><div class="k">VENUE</div><div class="v">To be announced</div></div>
  <div class="row2"><div><div class="k">DATE</div><div class="v">To be announced</div></div><div><div class="k">TIME</div><div class="v">${t.type==='std'?'Entry before midnight':'Entry after midnight'}</div></div></div></div>
  <div class="perf"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:22px 34px 26px"><span class="it" style="font-size:22px;color:var(--navy)">Everybody eats.</span><span style="display:flex;border:1px solid var(--line)"><i style="width:12px;height:18px;background:var(--blue)"></i><i style="width:12px;height:18px;background:#fff"></i><i style="width:12px;height:18px;background:var(--red)"></i></span></div></div>`).join('')}
@@ -472,85 +475,126 @@ login:()=>`<section class="lg"><div class="lgl"><span class="eb lt">MEMBERS CLUB
 
 account:()=>{if(!S.logged)return V.login();const m=S.member;const toGo=Math.max(0,500-S.points);return `<section style="background:var(--off)"><div class="wrap" style="padding-block:56px 48px;display:grid;gap:10px"><span class="eb">MY ACCOUNT</span><div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap"><h1 style="font-size:clamp(48px,6vw,72px)">Hi, ${esc(m.name.split(' ')[0])}.</h1><span class="it muted" style="font-size:28px">Member since ${m.since}</span></div></div></section>
  <section class="wrap acct"><nav class="side">${['Overview','Points and rewards','Orders','Tickets','My details'].map((t,i)=>`<button class="${i===0?'on':''}" data-side="${t}">${t}</button>`).join('')}<button style="color:var(--red)" data-logout>Log out</button></nav>
- <div style="display:grid;gap:44px"><div class="r1">${lcard()}<div class="bal"><span style="font:700 11px DM Sans;letter-spacing:.16em" class="muted">YOUR POINTS</span><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><b style="font:400 56px/1 Archivo Black;color:var(--navy)">${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:26px;color:var(--red)">of 500</span></div>
+ <div style="display:grid;gap:44px"><div class="r1">${lcard()}<div class="bal"><span style="font:700 11px DM Sans;letter-spacing:.16em" class="muted">YOUR POINTS</span><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><b style="font:400 56px/1 MF;color:var(--navy)">${S.points.toLocaleString('en-GB')}</b><span class="it" style="font-size:26px;color:var(--red)">of 500</span></div>
  <div class="bar"><i style="width:${Math.min(100,Math.round(S.points/500*100))}%"></i></div><span class="small" style="color:var(--navy);font-weight:600">${toGo?`${toGo} more points to unlock 50% off one item.`:'Reward ready: 50% off one item, up to £50. Use it at checkout.'}</span>
  ${S.pending?`<div class="note" style="background:#fff;color:var(--navy)">${STAR} ${S.pending} points pending. They're added once the 14 day returns window ends. <button class="lnk" style="color:var(--navy);font-weight:700" data-release>Prototype: skip 14 days</button></div>`:''}
  ${m.verified?'':`<div class="note" style="background:#FFF1F2;color:var(--red2)">Verify your email to get your 50 welcome points. <button class="lnk" style="color:var(--red2);font-weight:700" data-verify>Prototype: verify now</button></div>`}
  <button class="btn b-navy" data-go="his">${toGo?'Shop and earn':'Shop and use my reward'}</button></div></div>
  <div style="display:grid;gap:20px" id="pr"><h2 style="font-size:28px">How points work</h2><div class="cards3">${[['Earn','1 point for every £1 on full price clothing. Added once the 14 day returns window ends.'],['Reward','At 500 points, get 50% off one item, up to £50. Your points then reset to 0 and build again.'],['Good to know','50 points when you join and verify your email. Event tickets, sale items and delivery don\'t earn points. Points expire after 12 months without a purchase.']].map(([a,b])=>`<div><span class="okc" style="width:44px;height:44px;background:var(--sky)">${STAR}</span><h3 style="font-size:20px">${a}</h3><p class="muted" style="margin:0;font-size:15px">${b}</p></div>`).join('')}</div></div>
+ <div style="display:grid;gap:12px;background:var(--off);padding:24px;border-radius:4px"><h2 style="font-size:24px">Email preferences</h2><label class="chk"><input type="checkbox" id="mkt" ${m.mkt!==false?'checked':''}> Email me about drops, codes and events. I can change this any time.</label></div>
  <div style="display:grid;gap:12px" id="act"><h2 style="font-size:28px">Points activity</h2>${S.act.length?`<table class="stack"><thead><tr><th>DATE</th><th>ACTIVITY</th><th>STATUS</th><th style="text-align:right">POINTS</th></tr></thead><tbody>${S.act.map(a=>`<tr><td>${a.d}</td><td><b>${esc(a.t)}</b></td><td>${a.pend?'Pending, 14 days':a.p<0?'Used':'Added'}</td><td style="text-align:right;font-weight:700;color:${a.p<0?'var(--red)':a.pend?'var(--mute)':'var(--navy)'}">${a.p>0?'+':'−'}${Math.abs(a.p)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No points yet.</p>'}</div></div></section>`;},
 
 about:()=>`<section class="wrap" style="padding-block:96px 72px;display:grid;gap:28px"><span class="eb">ABOUT US</span><h1 style="font-size:clamp(64px,10.5vw,156px);letter-spacing:-.04em">Everybody eats.</h1>
  <div class="row2" style="gap:80px"><p class="it" style="font-size:38px;line-height:1.15;color:var(--navy);margin:0">Toutlemondemange is French for “everybody eats”.</p><p class="muted" style="font-size:19px;margin:0">It's a lifestyle brand where fashion, music and community meet. When the brand wins, the people around it win too: our customers, the creatives we work with, and everyone at our events.</p></div></section>
  <div class="wrap" style="padding-bottom:112px"><div style="height:clamp(320px,45vw,620px);position:relative"><img src="${IMG.event}" alt="ebe.wldwide event"><span class="idx" style="top:auto;bottom:24px">PHOTO · WHEREZBK / THE TEAM</span></div></div>
  <section class="quote band"><div class="wrap"><p class="it">“Providing for the people you love and care for.”</p><b style="font-size:12px;letter-spacing:.18em">WHEREZBK, FOUNDER</b></div></section>
- <section class="band wrap"><h2 style="font-size:clamp(36px,4vw,52px);margin-bottom:48px">What we <span class="it" style="font-size:1.15em">stand for</span></h2><div class="vals">${[['Made to last','Premium fabrics and quality craftsmanship. Core pieces you keep.'],['Limited drops','Small collections with a story behind every design.'],['A club, not a customer list','Members get the drops first and the only way in to ebe.wldwide.'],['Music in the DNA','Founded by Wherezbk.']].map(([a,b],i)=>`<div><span style="font:400 44px Archivo Black;color:var(--red)">0${i+1}</span><h3 style="font-size:22px">${a}</h3><p class="muted" style="margin:0">${b}</p></div>`).join('')}</div></section>
+ <section class="band wrap"><h2 style="font-size:clamp(36px,4vw,52px);margin-bottom:48px">What we <span class="it" style="font-size:1.15em">stand for</span></h2><div class="vals">${[['Made to last','Premium fabrics and quality craftsmanship. Core pieces you keep.'],['Limited drops','Small collections with a story behind every design.'],['A club, not a customer list','Members get the drops first and the only way in to ebe.wldwide.'],['Music in the DNA','Founded by Wherezbk.']].map(([a,b],i)=>`<div><span style="font:400 44px MF;color:var(--red)">0${i+1}</span><h3 style="font-size:22px">${a}</h3><p class="muted" style="margin:0">${b}</p></div>`).join('')}</div></section>
  <section class="strip"><div class="wrap" style="padding-block:88px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap"><h2 style="font-size:clamp(44px,5vw,64px)">Pull up <span class="it" style="font-size:1.15em">a chair.</span></h2><button class="btn b-red" data-go="club">Join the members club →</button></div></section>`,
 
-privacy:()=>`<section class="wrap legal"><span class="eb">PRIVACY POLICY</span><h1>Your privacy</h1><p class="muted small">Last updated 9 December 2026. Draft for review before launch.</p>
-<p class="lead">This policy explains what personal information Toutlemondemange collects when you shop, join the Members Club, buy ebe.wldwide tickets or contact us, why we collect it, and the choices and rights you have.</p>
-<h2>1. Who we are</h2><p>Toutlemondemange is a London clothing brand. We also run ebe.wldwide, our members only event series. We are the "controller" of your personal information, which means we decide how and why it is used.</p>
-<ul><li><b>Business:</b> registered name and address to be added</li><li><b>Email:</b> ebe@toutlemondemange.store</li><li><b>ICO registration number:</b> to be added</li></ul><p>If you have any question about this policy or your information, email us and we will reply within one month.</p>
-<h2>2. What we collect</h2><p>We only collect what we need. Most of it comes straight from you.</p>
-<table><tr><th>INFORMATION</th><th>WHEN WE COLLECT IT</th></tr>
-<tr><td>Name, email address, password (stored encrypted)</td><td>When you create an account or join the Members Club</td></tr>
-<tr><td>Date of birth</td><td>When you join, to check who can buy event tickets</td></tr>
-<tr><td>Instagram handle and shopping preference (optional)</td><td>When you join, if you choose to add them</td></tr>
-<tr><td>Delivery address and phone number</td><td>When you place an order</td></tr>
-<tr><td>Order history and returns</td><td>When you shop with us</td></tr>
-<tr><td>Payment details</td><td>When you pay. Card details go straight to our payment provider. We never see or store your full card number.</td></tr>
-<tr><td>Points balance and activity</td><td>When you earn or use points</td></tr>
-<tr><td>Ticket holder names and your guest's member email</td><td>When you buy event tickets</td></tr>
-<tr><td>Messages you send us</td><td>When you use the contact form or email us</td></tr>
-<tr><td>Device and usage information, such as IP address, browser and pages visited</td><td>When you visit the site, through cookies (see section 6)</td></tr></table>
-<p>We don't collect special category information, such as health or religious beliefs.</p>
-<h2>3. Why we use it</h2><p>The law says we need a reason, called a "lawful basis", for each use.</p>
-<table><tr><th>WHAT WE DO</th><th>LAWFUL BASIS</th></tr>
-<tr><td>Take payment, deliver orders, handle returns and refunds</td><td>Contract: we need it to do what you asked</td></tr>
-<tr><td>Run your account, membership and points</td><td>Contract</td></tr>
-<tr><td>Issue event tickets in the holder's name and check them at the door</td><td>Contract</td></tr>
-<tr><td>Check your age so only people aged 18 or over can buy event tickets</td><td>Legal obligation and legitimate interests: keeping our events legal and safe</td></tr>
-<tr><td>Answer your messages</td><td>Legitimate interests: helping our customers</td></tr>
-<tr><td>Send you news about drops and events</td><td>Consent: only if you tick the box, and you can stop any time</td></tr>
-<tr><td>Keep the site secure and prevent fraud</td><td>Legitimate interests</td></tr>
-<tr><td>Keep tax and accounting records</td><td>Legal obligation</td></tr>
-<tr><td>Understand how the site is used, to improve it</td><td>Legitimate interests, or consent where the law requires it</td></tr></table>
-<p>We don't make fully automatic decisions about you that have a legal or similarly significant effect. The only automatic check is the age check for tickets, and you can contact us if you think it got your age wrong.</p>
-<h2>4. Members, under 18s, tickets and points</h2>
-<p><b>Under 18s.</b> You can join the Members Club from age 16 to shop drops and earn points. Our events are 18+, so we use the date of birth you give us to stop under 18s from buying tickets. We don't send under 18s marketing about events.</p>
-<p><b>Event tickets.</b> Each ticket is issued in the name of the person attending. We share the guest list with door staff on the night so they can check names against photo ID. We don't keep copies of ID.</p>
-<p><b>Guests.</b> A member can buy one extra ticket for a guest who is also a member. You give us your guest's name and member email, and we use them only to check their membership and issue their ticket. Please tell your guest you are sharing their details with us.</p>
-<p><b>Points.</b> We keep a record of the points you earn and use so we can run the scheme. Points are added after the 14 day returns window and expire after 12 months without a purchase.</p>
-<h2>5. Marketing emails</h2><p>We only send you news about drops and events if you tick the box when you join. Every email has an unsubscribe link, and you can also email us to stop. We still send emails you need, such as order confirmations, e-tickets and account messages.</p>
-<h2 id="cookies">6. Cookies</h2><p>Cookies are small files saved on your device. We use them in three ways:</p>
-<table><tr><th>TYPE</th><th>WHAT IT DOES</th><th>DO WE ASK FIRST?</th></tr>
-<tr><td>Strictly necessary</td><td>Keeps your bag, login and checkout working, and keeps the site secure</td><td>No, the site can't work without them</td></tr>
-<tr><td>Statistics</td><td>Counts visits so we can improve the site, using combined figures only</td><td>No, but you can turn them off in the cookie banner</td></tr>
-<tr><td>Marketing</td><td>Lets platforms such as Instagram show you our ads</td><td>Yes, only if you click Accept</td></tr></table>
-<p>You can change your choice at any time. <button class="lnk" style="color:var(--navy);font-weight:600" data-cookieset>Change cookie settings</button>. Visitors in the EU are asked before any statistics cookies are set.</p>
-<h2>7. Who we share it with</h2><p>We never sell your information. We only share it with trusted providers who help us run the business, and only what they need:</p>
-<ul><li><b>Shopify</b>, which runs our online store, accounts and checkout</li><li><b>Shopify Payments</b> and its card processors, to take payments</li><li><b>Delivery companies</b>, to send your order</li><li><b>Our email tool</b>, to send account emails and, if you agreed, news</li><li><b>Our loyalty and members apps</b>, to run points and members only tickets</li><li><b>Door staff at our events</b>, who see the guest list only</li><li><b>Our accountant and HMRC</b>, for tax records</li><li><b>The police or other authorities</b>, only where the law requires it</li></ul>
-<h2>8. International transfers</h2><p>Some of our providers, including Shopify, may store or access information outside the UK, for example in Canada, Ireland or the United States. When that happens, we make sure it is protected by UK approved safeguards, such as adequacy regulations or the UK International Data Transfer Agreement.</p>
-<h2>9. How long we keep it</h2><table><tr><th>INFORMATION</th><th>HOW LONG</th></tr>
-<tr><td>Orders and payment records</td><td>6 years, for tax and accounting law</td></tr><tr><td>Your account and points</td><td>Until you close your account, or 2 years after your last activity</td></tr><tr><td>Event guest lists</td><td>Deleted 30 days after the event, unless needed for a safety issue</td></tr><tr><td>Contact form messages</td><td>2 years</td></tr><tr><td>Marketing list</td><td>Until you unsubscribe</td></tr></table>
-<h2>10. Keeping it safe</h2><p>Our site uses encrypted connections (HTTPS). Passwords are stored encrypted, card payments are handled by our payment provider, and only people who need access to your information can see it.</p>
-<h2>11. Your rights</h2><p>You have the right to:</p><ul><li><b>Access</b> a copy of the information we hold about you</li><li><b>Correct</b> information that is wrong or incomplete</li><li><b>Delete</b> your information, where we no longer have a reason to keep it</li><li><b>Restrict</b> how we use it in some cases</li><li><b>Object</b> to us using it based on legitimate interests, and to direct marketing at any time</li><li><b>Move</b> your information to another provider</li><li><b>Withdraw consent</b> at any time, where we rely on consent</li></ul>
-<p>To use any of these rights, email ebe@toutlemondemange.store. It's free, and we reply within one month. We may ask you to confirm who you are first.</p>
-<h2>12. Complaints</h2><p>If you're unhappy with how we use your information, please email us first and we'll put it right. If you're still not happy, you can complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk">ico.org.uk</a> or on 0303 123 1113. If you live in the EU, you can also contact your local data protection authority.</p>
-<h2>13. Changes to this policy</h2><p>We may update this policy from time to time. The date at the top shows when it last changed. If we make a big change, we'll tell members by email.</p></section>
+privacy:()=>`<section class="wrap legal"><span class="eb">PRIVACY POLICY</span><h1>Privacy policy</h1><p class="muted small">Last updated 30 December 2026. Draft, to be checked by a solicitor or data protection specialist before launch.</p>
+<h2>1. Who we are</h2><p>This privacy policy explains how Toutlemondemange collects and uses your personal information when you shop with us, join our members club, earn and use points, buy tickets to or perform at our ebe.wldwide events, or contact us.</p>
+<p>Toutlemondemange is Benson Kalubi trading as Toutlemondemange. We are the controller of your personal information, which means we decide how and why it is used. ebe.wldwide is our event series and is run by us.</p>
+<p><b>Contact us about your privacy:</b> info@toutlemondemange.store or write to us at our business address (to be added). We don't have a data protection officer, as we're not required to, but the founder, Benson Kalubi, is responsible for data protection.</p>
+<h2>2. What information we collect</h2><p>We only collect what we need for each service. Most of it comes directly from you. Some is created when you use our website (such as your order and points history).</p>
+<table><tr><th>WHEN</th><th>WHAT WE COLLECT</th></tr>
+<tr><td>Creating an account or joining the members club</td><td>Full name, email address, Instagram handle (optional), date of birth, password, whether you mostly shop His, Hers or both, and your marketing choice</td></tr>
+<tr><td>Buying clothing</td><td>Name, delivery and billing address, email, phone number, items ordered, order history, returns and refunds. Card details are taken by our payment provider; we never see or store your full card number</td></tr>
+<tr><td>Points</td><td>Points earned and used, and rewards redeemed</td></tr>
+<tr><td>Buying event tickets</td><td>Name on each ticket, the account it belongs to, the guest's name and account where you buy a guest ticket, ticket type, and whether you attended</td></tr>
+<tr><td>Applying for a DJ battle or other competition</td><td>Full name, DJ or artist name, email, phone number, social media handles, your mix or audio file and any links, polo size, confirmation that you're 18 or over, availability, and your agreement to the rules and to filming</td></tr>
+<tr><td>Attending an event</td><td>Photos and video of you taken at the event; your vote in any crowd vote</td></tr>
+<tr><td>Contacting us</td><td>Name, email, the topic, order number (if any) and your message</td></tr>
+<tr><td>Marketing emails</td><td>Your email, your choices, and whether you open our emails or click links in them</td></tr>
+<tr><td>Using our website</td><td>Device and browser type, IP address, pages viewed and how you reached us, collected through cookies and similar technology (see section 9)</td></tr></table>
+<p>We don't ask for, and you shouldn't send us, sensitive information such as health details. If you contact us about accessibility at an event, we'll use what you tell us only to help you.</p>
+<h2>3. How we use your information, and our lawful bases</h2><p>The law says we must have a lawful basis for each use of your information. These are ours:</p>
+<table><tr><th>WHAT WE USE IT FOR</th><th>LAWFUL BASIS</th></tr>
+<tr><td>Running your account and members club membership</td><td>Contract: providing the membership you signed up for</td></tr>
+<tr><td>Taking payment, delivering orders, and handling returns and refunds</td><td>Contract</td></tr>
+<tr><td>Running the points scheme: adding points, applying rewards and checking the rules are followed</td><td>Contract</td></tr>
+<tr><td>Selling event tickets, issuing them in the ticket holder's name and checking entry</td><td>Contract</td></tr>
+<tr><td>Checking you're old enough to buy tickets, using your date of birth</td><td>Legal obligation and legitimate interests (running 18+ events safely and lawfully)</td></tr>
+<tr><td>Reviewing DJ and competition applications, contacting finalists, running the judging and paying prizes</td><td>Contract (the competition rules you agree to)</td></tr>
+<tr><td>Answering your messages</td><td>Legitimate interests (responding to you)</td></tr>
+<tr><td>Sending marketing emails about drops, codes and events</td><td>Consent, which you can withdraw at any time. For existing customers we may also send similar offers unless you opt out</td></tr>
+<tr><td>Understanding how the website is used and improving it</td><td>Legitimate interests (see section 9 for cookies)</td></tr>
+<tr><td>Measuring our adverts on social media</td><td>Consent, through the cookie banner</td></tr>
+<tr><td>Preventing fraud and misuse, such as fake accounts, points abuse or ticket resale</td><td>Legitimate interests (protecting our business and members)</td></tr>
+<tr><td>Keeping tax and accounting records</td><td>Legal obligation</td></tr></table>
+<p>Where we rely on <b>legitimate interests</b>, we have weighed our interests against yours. You have the right to object to this use (see section 8).</p>
+<p>You need to give us your name, email and date of birth to create an account, and your address and payment details to receive an order. If you don't, we can't provide that service. Everything else is optional.</p>
+<p>We don't make decisions about you based solely on automated processing that have legal or similarly significant effects. The website does automatically block ticket purchases for accounts under 18, based on the date of birth given.</p>
+<h2>4. Our events (ebe.wldwide)</h2>
+<p><b>Entry and ID.</b> Our events are 18+ and for members only. Tickets are issued in the holder's name. At the door, the venue's staff check photo ID to confirm your name and age. We don't copy or keep your ID. We keep a guest list of ticket holders and record who attended.</p>
+<p><b>Guest tickets.</b> If you buy a ticket for a guest, they must have their own members club account. The ticket is issued in their name and linked to their account.</p>
+<p><b>Photos and video.</b> We photograph and film our events. We use this content on our website, our social media (toutlemondemange and ebe.wldwide) and in promotion of future events, because we have a legitimate interest in showing what our events are like. If you'd rather not appear, tell a member of our team on the night or email us afterwards. We'll avoid featuring you and remove you from posts where we reasonably can.</p>
+<p><b>Performers and competitors.</b> If you perform or compete, for example as a DJ battle finalist, you agree in the competition rules that footage and photos of your performance can be used by Toutlemondemange and ebe.wldwide as described in section 5. We'll publish winners' names.</p>
+<p><b>Crowd votes.</b> Where an event includes a crowd vote, we only record the result, not who voted for whom.</p>
+<h2>5. Who we share your information with</h2><p>We never sell your personal information. We share it only with:</p>
+<table><tr><th>WHO</th><th>WHY</th></tr>
+<tr><td>Our website and shop platform (Shopify)</td><td>Hosting the website, your account, orders and points</td></tr>
+<tr><td>Our payment provider (Shopify Payments)</td><td>Taking payments securely and preventing fraud</td></tr>
+<tr><td>Delivery companies</td><td>Delivering your order: your name, address and phone number</td></tr>
+<tr><td>Our email marketing tool</td><td>Sending emails you've agreed to receive</td></tr>
+<tr><td>Our ticketing system, if separate</td><td>Issuing and checking event tickets</td></tr>
+<tr><td>The event venue</td><td>The guest list on the night, so ticket holders can be checked in</td></tr>
+<tr><td>Analytics and advertising tools, such as Meta</td><td>Understanding website use and measuring adverts (see section 9)</td></tr>
+<tr><td>Professional advisers</td><td>Accountants and lawyers, where needed</td></tr>
+<tr><td>Authorities</td><td>Where the law requires it, for example HMRC or the police</td></tr></table>
+<p>Our suppliers act on our instructions and must keep your information secure.</p>
+<p><b>Outside the UK.</b> Some suppliers may store information outside the UK, for example in the European Economic Area or the United States. Where they do, we make sure it's protected, for example by using countries the UK recognises as having adequate protection, or approved contract terms.</p>
+<h2>6. How long we keep it, and how we protect it</h2><p>We keep information only as long as we need it:</p>
+<table><tr><th>INFORMATION</th><th>HOW LONG</th></tr>
+<tr><td>Account and members club details</td><td>While your account is open. If you don't log in or buy anything for 2 years, we'll email you and then close the account</td></tr>
+<tr><td>Points</td><td>Points expire after 12 months without a purchase; the points history is kept with your account</td></tr>
+<tr><td>Orders, payments and refunds</td><td>6 years after the order, for tax and accounting</td></tr>
+<tr><td>Event tickets and guest lists</td><td>12 months after the event, or longer if needed to deal with an incident or dispute</td></tr>
+<tr><td>Competition applications</td><td>Finalists: kept as part of the event records. Others: 12 months, then deleted</td></tr>
+<tr><td>Messages to us</td><td>2 years after we've resolved your query</td></tr>
+<tr><td>Marketing list</td><td>Until you unsubscribe. We then keep only your email on a do not contact list, so we don't email you again</td></tr>
+<tr><td>Event photos and video</td><td>Published content may stay on our channels unless you ask us to remove it</td></tr></table>
+<p><b>Security.</b> We use reputable suppliers with secure, encrypted connections, limit who on our team can access personal information, and use strong passwords and two step verification on our accounts. If a breach is likely to put you at risk, we'll tell you and, where required, the Information Commissioner's Office.</p>
+<h2>7. Young people</h2><p>You must be <b>16 or over</b> to create an account or join the members club. Members aged 16 and 17 can shop, earn and use points and receive drop emails, but <b>can't buy event tickets or apply for competitions</b>, because our events are 18+. We use the date of birth you give us to apply these limits. If we learn that an account belongs to someone under 16, we'll close it and delete their information.</p>
+<h2>8. Your rights</h2><p>You have the right to:</p><ul><li><b>Access</b> a copy of the information we hold about you</li><li><b>Correct</b> information that's wrong or incomplete</li><li><b>Delete</b> your information, where we no longer have a reason to keep it</li><li><b>Restrict</b> how we use it in some situations</li><li><b>Move</b> information you gave us to another organisation, in a common format</li><li><b>Withdraw consent</b> at any time, for example to marketing emails or advertising cookies</li></ul>
+<p><b>Your right to object.</b> You can object at any time to us using your information based on legitimate interests, including appearing in event photos. You can always object to marketing, and we'll stop.</p>
+<p>To use any of these rights, email info@toutlemondemange.store or use the <button class="lnk" style="color:var(--navy);font-weight:600" data-go="contact">contact page</button>. It's free, and we'll reply within one month. We may ask you to confirm who you are first.</p>
+<h2 id="cookies">9. Cookies</h2><p>Cookies are small files stored on your device. We use:</p>
+<table><tr><th>TYPE</th><th>WHAT THEY DO</th><th>YOUR CHOICE</th></tr>
+<tr><td>Essential</td><td>Keep you logged in, remember your bag and keep the site secure</td><td>Always on: the site doesn't work without them</td></tr>
+<tr><td>Analytics</td><td>Show us how the site is used, so we can improve it</td><td>On by default. You can switch them off at any time in the cookie settings</td></tr>
+<tr><td>Advertising</td><td>Measure our adverts on social media, for example the Meta Pixel</td><td>Off unless you agree in the cookie banner</td></tr></table>
+<p>You can change your choices at any time using the <button class="lnk" style="color:var(--navy);font-weight:600" data-cookieset>Cookie settings</button> link in the footer.</p>
+<h2>10. Marketing</h2><p>We'll only send you marketing emails about drops, codes and events if you've agreed to them, or if you've bought from us and haven't opted out. Every email has an unsubscribe link, and you can also change your choice in your account.</p>
+<h2>11. Complaints</h2><p>If you're unhappy with how we've handled your information, please tell us first through the <button class="lnk" style="color:var(--navy);font-weight:600" data-go="contact">contact form</button> (choose "Other" or "Privacy"). We'll acknowledge your complaint, look into it and tell you the outcome. If you're still unhappy, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+<h2>12. Changes to this policy</h2><p>We'll update this policy when our services change, for example when we add new events or features. The date at the top shows when it was last updated. If we make a significant change, we'll tell members by email.</p></section>
+`,
+
+delivery:()=>`<section class="wrap legal"><span class="eb">DELIVERY AND RETURNS</span><h1>Delivery and returns</h1><p class="muted small">Last updated 30 December 2026. Draft, to be checked alongside the privacy policy before launch.</p>
+<h2>1. Delivery options and prices</h2><p>Delivery costs are shown at checkout before you pay. Delivery charges don't earn points.</p>
+<table><tr><th>OPTION</th><th>PRICE</th><th>DELIVERY TIME</th></tr><tr><td>UK standard</td><td>To be confirmed</td><td>To be confirmed</td></tr><tr><td>UK express</td><td>To be confirmed</td><td>To be confirmed</td></tr></table>
+<h2>2. When your order is dispatched</h2><p>We dispatch orders within <b>1 to 3 working days</b> (Monday to Friday, excluding UK bank holidays). Orders placed after 12pm on a Friday, or at weekends, are dispatched from the next working day.</p>
+<p>During a new drop or launch, dispatch may take up to 5 working days; we'll say so on the product page. If an item is made to order or on pre-order, the expected dispatch date is shown on the product page before you buy.</p>
+<p>In any case, unless we agree a different date with you, we'll deliver within 30 days of your order.</p>
+<h2>3. Tracking</h2><p>When your order is dispatched, we'll email you a confirmation with a tracking link.</p>
+<h2>4. Checking your address</h2><p>Please check your delivery address at checkout. If you notice a mistake, email us straight away. We can update it if the order hasn't been dispatched yet. We can't be responsible for orders sent to an incorrect address you gave us, but we'll help you contact the courier.</p>
+<h2>5. Missed deliveries</h2><p>If you're out, the courier will leave a card or message explaining how to rearrange delivery or collect your parcel. Parcels that aren't collected are returned to us. We'll contact you and can resend it; you may need to pay the delivery charge again.</p>
+<h2>6. Late, lost or damaged parcels</h2><p>Your order is our responsibility until it's delivered to you, or to someone you've nominated to receive it.</p>
+<ul><li><b>Not arrived?</b> If your parcel hasn't arrived 5 working days after the expected date, email us with your order number. We'll investigate with the courier and, if it's lost, send a replacement or give you a full refund.</li><li><b>Damaged or wrong item?</b> Email us within 7 days of delivery with your order number and a photo. We'll replace it or refund you, including delivery, and cover the cost of sending it back.</li></ul>
+<h2>7. Returns</h2><p>Full returns details are being finalised and will be added here before launch.</p>
+<h2>8. Contact</h2><p>Questions about an order or delivery? Email info@toutlemondemange.store or use the <button class="lnk" style="color:var(--navy);font-weight:600" data-go="contact">contact page</button>, and we will reply within 2 working days.</p></section>
 `,
 
 contact:()=>`<section class="wrap ct" style="padding-block:96px 120px"><div style="display:grid;gap:28px"><span class="eb">CONTACT</span><h1 style="font-size:clamp(64px,8vw,104px);letter-spacing:-.04em">Talk to us.</h1><div class="it muted" style="font-size:32px">We reply within 2 working days.</div>
- <div class="cl">${[['ORDERS AND RETURNS','ebe@toutlemondemange.store'],['COLLABS, SPONSORSHIP AND PRESS','ebe@toutlemondemange.store'],['INSTAGRAM','Toutlemondemange · ebe.wldwide'],['DELIVERY AND RETURNS','Returns within 14 days. Unworn, tags on.']].map(([k,v])=>`<div><div class="k" style="color:var(--mute)">${k}</div><div class="v">${v}</div></div>`).join('')}</div></div>
+ <div class="cl">${[['ORDERS AND RETURNS','info@toutlemondemange.store'],['COLLABS, SPONSORSHIP AND PRESS','info@toutlemondemange.store'],['INSTAGRAM','Toutlemondemange · ebe.wldwide'],['DELIVERY AND RETURNS','See our delivery and returns page']].map(([k,v])=>`<div><div class="k" style="color:var(--mute)">${k}</div><div class="v">${v}</div></div>`).join('')}</div></div>
  <div style="background:var(--off);padding:clamp(24px,4vw,48px)" id="cform"><h2 style="font-size:30px;margin-bottom:22px">Send a message</h2>
  <form id="conF" novalidate style="display:grid;gap:20px"><div class="row2"><div class="fld"><label for="cn">Name</label><input id="cn" placeholder="Your name"><div class="err"></div></div><div class="fld"><label for="ce">Email</label><input id="ce" type="email" placeholder="you@email.com"><div class="err"></div></div></div>
- <div class="fld"><label>What's it about?</label><div style="display:flex;flex-wrap:wrap;gap:8px">${['Orders','Returns','Tickets','Sponsorship','Collabs','Press'].map(t=>`<button type="button" class="chip ${S.topic===t?'on':''}" data-topic="${t}">${t}</button>`).join('')}</div></div>
+ <div class="fld"><label>What's it about?</label><div style="display:flex;flex-wrap:wrap;gap:8px">${['Orders','Returns','Tickets','Sponsorship','Collabs','Press','Privacy','Other'].map(t=>`<button type="button" class="chip ${S.topic===t?'on':''}" data-topic="${t}">${t}</button>`).join('')}</div></div>
  <div class="fld"><label for="co">Order number (if you have one)</label><input id="co" placeholder="e.g. #1024"></div>
  <div class="fld"><label for="cm">Message</label><textarea id="cm" rows="5" placeholder="How can we help?"></textarea><div class="err"></div></div>
  <button class="btn b-red full" type="submit">Send message</button></form></div></section>`
 };
 
-const ROUTES=['home','his','hers','product','club','checkout','ticket','login','account','about','contact','privacy'];
+const ROUTES=['home','his','hers','product','club','checkout','ticket','login','account','about','contact','privacy','delivery'];
 function render(scrollId){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='home';
  const app=$('#app');app.innerHTML=`<div class="view">${r==='his'||r==='hers'?V.shop(r):V[r]()}</div>`;
  document.querySelectorAll('.nl').forEach(b=>b.classList.toggle('on',b.dataset.go===r||(r==='product'&&b.dataset.go===prod(S.pid).g)));
@@ -597,8 +641,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-pro
  if(d.verify!==undefined){if(S.member&&!S.member.verified){S.member.verified=true;S.points+=50;S.act.unshift({d:today,t:'Welcome bonus, email verified',p:50});save();closeAll();render();toast('Email verified','50 welcome points added.',false);}return;}
  if(d.release!==undefined){S.points+=S.pending;S.pending=0;S.act.forEach(a=>a.pend=false);save();render();toast('Points added','Your pending points are now in your balance.',false);return;}
  if(d.applycode!==undefined){if(S.code){S.code='';save();render();return;}const v=$('#dc').value.trim().toUpperCase();if(v==='EBE'){S.code='EBE';save();render();toast('Code applied','EBE event code.',false);}else{$('#dcErr').textContent=v?"That code isn't valid.":'Type a code first.';}return;}
- if(d.cookieset!==undefined){$('#cookie').classList.add('on');return;}
- if(d.cookie){S.cookie=d.cookie;save();$('#cookie').classList.remove('on');return;}
+ if(d.cookieset!==undefined||d.cookieopen!==undefined){const c=S.cookie||{a:true,m:false};$('#ckA').checked=c.a!==false;$('#ckM').checked=!!c.m;$('#cset').style.display='grid';$('#cbtns').style.display='none';$('#cookie').classList.add('on');return;}
+ if(d.cookiesave!==undefined){S.cookie={a:$('#ckA').checked,m:$('#ckM').checked};save();$('#cookie').classList.remove('on');$('#cset').style.display='none';$('#cbtns').style.display='';toast('Cookie choices saved',S.cookie.m?'Analytics and advertising on.':S.cookie.a?'Analytics on, advertising off.':'Essential cookies only.',false);return;}
+ if(d.cookie){S.cookie=d.cookie==='all'?{a:true,m:true}:{a:true,m:false};save();$('#cookie').classList.remove('on');return;}
  if(d.topic){S.topic=d.topic;document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('on',b.dataset.topic===d.topic));return;}
   if(d.logout!==undefined){S.logged=false;save();go('home');toast('Logged out','See you soon.',false);return;}
  if(d.side){if(d.side==='Tickets'){go('ticket');return;}if(d.side==='Points and rewards'){$('#pr').scrollIntoView({behavior:'smooth'});return;}if(d.side==='Orders'||d.side==='My details'){toast(d.side,'This section comes in the full build.',false);}return;}
@@ -608,13 +653,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-pro
 $('#scrim').addEventListener('click',closeAll);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key==='Enter'&&e.target.matches('[data-prod]')){e.target.click();}});
 
-document.addEventListener('change',e=>{if(e.target.id==='useReward'){S.useReward=e.target.checked;if(S.useReward)S.code='';save();render();}});
+document.addEventListener('change',e=>{if(e.target.id==='mkt'&&S.member){S.member.mkt=e.target.checked;save();toast('Email preferences saved',e.target.checked?'You will get news about drops and events.':'You won\'t get marketing emails.',false);}if(e.target.id==='useReward'){S.useReward=e.target.checked;if(S.useReward)S.code='';save();render();}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='pc'){t.value=t.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();}if(t.id==='px'){let v=t.value.replace(/\D/g,'').slice(0,4);t.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v;}if(t.id==='pv')t.value=t.value.replace(/\D/g,'');if(t.id==='gn')S.tk.gName=t.value;if(t.id==='ge')S.tk.gEmail=t.value;});
 
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='joinF'){const n=$('#jn').value.trim(),em=$('#je').value.trim(),dob=$('#jd').value;let ok=setErr('jn',n.length<2?'Please add your full name.':'');ok=setErr('je',/^\S+@\S+\.\S+$/.test(em)?'':'Please add a valid email.')&&ok;let age=0;
-  if(dob){const b=new Date(dob+'T00:00'),a=new Date();age=a.getFullYear()-b.getFullYear();if(a<new Date(a.getFullYear(),b.getMonth(),b.getDate()))age--;ok=setErr('jd',(age<0||age>110)?'Please check your date of birth.':'')&&ok;}else ok=setErr('jd','Please add your date of birth.')&&ok;
-  if(!ok)return;S.member={name:n,email:em,dob,adult:age>=18,verified:false,no:'TLMM '+String(Math.floor(1000+Math.random()*8999))+' '+String(Math.floor(1000+Math.random()*8999)),since:new Date().toLocaleString('en-GB',{month:'long',year:'numeric'})};S.points=0;S.pending=0;S.act=[];S.logged=true;save();render('step1');
+  if(dob){const b=new Date(dob+'T00:00'),a=new Date();age=a.getFullYear()-b.getFullYear();if(a<new Date(a.getFullYear(),b.getMonth(),b.getDate()))age--;ok=setErr('jd',(age<0||age>110)?'Please check your date of birth.':age<16?'You must be 16 or over to join.':'')&&ok;}else ok=setErr('jd','Please add your date of birth.')&&ok;
+  if(!ok)return;S.member={name:n,email:em,dob,adult:age>=18,verified:false,mkt:$('#jc').checked,no:'TLMM '+String(Math.floor(1000+Math.random()*8999))+' '+String(Math.floor(1000+Math.random()*8999)),since:new Date().toLocaleString('en-GB',{month:'long',year:'numeric'})};S.points=0;S.pending=0;S.act=[];S.logged=true;save();render('step1');
   modal(`<span class="okc" style="width:64px;height:64px">${CHECK}</span><h2 style="font-size:32px">Check your inbox</h2><p class="it muted" style="font-size:20px;margin:0">We've sent a welcome email to ${esc(em)}. Verify your email to get your 50 welcome points.${age<18?' Events are 18+, but you can shop drops and earn points now.':''}</p><button class="btn b-red full" data-verify>Prototype: verify my email</button><button class="btn b-out full" data-close>Later</button>`);return;}
  if(f.id==='logF'){const em=$('#le').value.trim();let ok=setErr('le',/^\S+@\S+\.\S+$/.test(em)?'':'Please add a valid email.');ok=setErr('lp',$('#lp').value.length?'':'Please add your password.')&&ok;if(!ok)return;login(em);go('account');toast('Logged in','Welcome back.',false);return;}
  if(f.id==='conF'){let ok=setErr('cn',$('#cn').value.trim()?'':'Please add your name.');ok=setErr('ce',/^\S+@\S+\.\S+$/.test($('#ce').value.trim())?'':'Please add a valid email.')&&ok;ok=setErr('cm',$('#cm').value.trim()?'':'Please write a message.')&&ok;if(!ok)return;
