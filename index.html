@@ -193,7 +193,7 @@ footer{background:var(--navy);color:#fff}
 .poster{background:var(--red);color:#fff;padding:clamp(24px,3vw,40px);display:grid;gap:24px;min-height:440px;align-content:space-between;position:relative;overflow:hidden;box-shadow:0 24px 48px -16px rgba(0,0,0,.35)}
 .poster::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
 .ptag{justify-self:start;background:#fff;color:var(--navy);font:700 11px "DM Sans";letter-spacing:.16em;padding:7px 12px}
-.pt{font:400 clamp(40px,4.4vw,64px)/.95 "MF";letter-spacing:-.02em}
+.pt{font:400 clamp(40px,4.4vw,64px)/.95 "MF";letter-spacing:0;text-transform:uppercase}
 .cookie{position:fixed;left:16px;bottom:16px;z-index:75;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:0 16px 40px rgba(11,27,74,.18);display:none;gap:12px;font-size:14px}.cookie.on{display:grid}.cookie p{margin:0}.cookie #cbtns{display:flex;gap:8px;flex-wrap:wrap}.cookie #cset{display:grid}.cookie .btn{min-height:44px;flex:1}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.panel.block{height:42vh}.panel{height:70vh}.sgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
@@ -332,8 +332,9 @@ const P=[
 const CATS=['All','Polos','Tops','Sets','Bottoms','Outerwear'];
 const today=(()=>{const d=new Date();return d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+' '+d.getFullYear();})();
 const EVENT_OPEN=false;
-let S={cart:[],member:null,logged:false,points:0,pending:0,act:[],filter:'All',pid:'h1',sel:{img:0,col:'Navy',size:'',qty:1},tk:{type:'std',qty:1,gName:'',gEmail:''},co:'cart',shopPref:'Both',topic:'Tickets',useReward:false,code:'',lastTicket:null,preview:false,cookie:null};
+let S={cart:[],member:null,logged:false,points:0,pending:0,act:[],filter:'All',pid:'h1',sel:{img:0,col:'Navy',size:'',qty:1},tk:{type:'std',qty:1,gName:'',gEmail:''},co:'cart',shopPref:'His',topic:'Tickets',useReward:false,code:'',lastTicket:null,preview:false,cookie:null};
 try{const s=JSON.parse(localStorage.getItem('tlmm2')||'null');if(s)S=Object.assign(S,s);}catch(e){}
+S.cart=[];if(S.shopPref!=='His'&&S.shopPref!=='Hers')S.shopPref='His';
 const save=()=>{try{localStorage.setItem('tlmm2',JSON.stringify(S));}catch(e){}};
 const gbp=n=>'£'+(Number.isInteger(n)?n:n.toFixed(2));
 const prod=id=>P.find(x=>x.id===id)||P[0];
@@ -368,19 +369,18 @@ home:()=>`<section class="hero">
 </div></section>
 <div class="marq" aria-hidden="true"><div>${Array(8).fill('<span>EVERYBODY EATS</span><i></i><span>TOUTLEMONDEMANGE</span><i></i>').join('')}</div></div>`,
 
-shop:g=>{const list=P.filter(x=>x.g===g&&(S.filter==='All'||x.c===S.filter));return `<section class="wrap">
- <div class="crumb">Home / Shop / <b>${g==='his'?'His':'Hers'}</b></div>
- <div class="stitle" style="margin-top:20px"><div><h1>${g==='his'?'His':'Hers'}</h1><div class="it muted" style="font-size:28px">${g==='his'?'Long sleeve polos and the latest menswear.':'Crop polos and the latest womenswear.'}</div></div>
- <div class="tabs" role="tablist"><button class="${g==='his'?'on':''}" data-go="his">HIS</button><button class="${g==='hers'?'on':''}" data-go="hers">HERS</button></div></div>
- <div class="filters"><div class="chips">${CATS.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-filter="${c}">${c}</button>`).join('')}</div><div class="small"><span class="muted">${list.length} item${list.length===1?'':'s'}</span> &nbsp; <button class="lnk" style="color:var(--navy);font-weight:600" data-scrollto="sizes">Size guide</button></div></div>
- <div class="grid" style="row-gap:56px">${list.map(x=>card(x)).join('')||'<p class="muted">Nothing here yet. New drops land soon.</p>'}</div>
- <div class="info3" style="margin-block:96px 112px">
-  <div id="sizes"><h3 style="font-size:24px;margin-bottom:12px">Size guide</h3><table><tr><th>SIZE</th><th>CHEST</th><th>LENGTH</th><th>SLEEVE</th></tr>${['S','M','L','XL'].map(s=>`<tr><td>${s}</td><td>TBC</td><td>TBC</td><td>TBC</td></tr>`).join('')}</table><p class="small muted">Measurements to be added by the brand.</p></div>
-  <div><h3 style="font-size:24px;margin-bottom:12px">Delivery</h3><div class="kv"><span>UK STANDARD</span><span>Price and times TBC</span></div><div class="kv"><span>UK EXPRESS</span><span>Price and times TBC</span></div><div class="kv"><span>RETURNS</span><span>14 days, unworn, tags on</span></div></div>
-  <div style="background:var(--navy);color:#fff;display:grid;gap:16px;align-content:start"><span class="eb lt">MEMBERS CLUB</span><h3 style="color:#fff;font-size:28px">Members get it first.</h3><p style="opacity:.75;margin:0">New drops open to members before anyone else, and every £1 on full price clothing earns a point.</p><button class="btn b-red" data-go="club" style="justify-self:start">Join free</button></div>
+shop:g=>{const his=g==='his',bg=his?'var(--blue)':'var(--red)';return `<section class="wrap">
+ <div class="crumb">Home / Shop / <b>${his?'His':'Hers'}</b></div>
+ <div class="stitle" style="margin-top:20px"><div><h1>${his?'His':'Hers'}</h1></div>
+ <div class="tabs" role="tablist"><button class="${his?'on':''}" data-go="his">HIS</button><button class="${his?'':'on'}" data-go="hers">HERS</button></div></div>
+ <div style="background:${bg};color:#fff;margin-block:40px 112px;padding:clamp(48px,8vw,112px) clamp(24px,6vw,80px);display:grid;gap:24px;justify-items:start">
+  <span class="ptag" style="position:static">COMING SOON</span>
+  <h2 style="color:#fff;font-size:clamp(48px,8vw,112px);text-transform:uppercase">The first ${his?'His':'Hers'} drop</h2>
+  <p class="it" style="font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:0;max-width:640px">Members see it first. Join free and we'll email you when it lands.</p>
+  <button class="btn b-navy" data-go="club" style="background:#fff;color:var(--navy)">Join and hear first</button>
  </div></section>`;},
 
-product:()=>{const x=prod(S.pid),pics=[x.img,...x.alt],s=S.sel;const recs=P.filter(y=>y.id!==x.id).sort((a,b)=>(a.g===x.g)-(b.g===x.g)).slice(0,4);return `<section class="wrap">
+product:()=>{if(true)return V.shop(prod(S.pid).g);const x=prod(S.pid),pics=[x.img,...x.alt],s=S.sel;const recs=P.filter(y=>y.id!==x.id).sort((a,b)=>(a.g===x.g)-(b.g===x.g)).slice(0,4);return `<section class="wrap">
  <div class="crumb">Home / <button class="lnk" data-go="${x.g}">${x.g==='his'?'His':'Hers'}</button> / <b>${esc(x.n)}</b></div>
  <div class="pdp"><div class="gal"><div class="gmain">${pics.map((k,i)=>`<img src="${IMG[k]}" alt="${esc(x.n)} photo ${i+1}" class="${s.img===i?'on':''}">`).join('')}${x.tag?`<span class="tag" style="left:20px;top:20px">${x.tag}</span>`:''}</div>
   <div class="thumbs">${pics.map((k,i)=>`<button class="${s.img===i?'on':''}" data-img="${i}" aria-label="Photo ${i+1}"><img src="${IMG[k]}" alt=""></button>`).join('')}</div></div>
@@ -404,13 +404,13 @@ club:()=>{const m=S.member,t=S.tk,open=ticketsOpen(),ad=m&&m.adult;
   <div class="fld"><label for="jn">Full name (as on your ID)</label><input id="jn" autocomplete="name" placeholder="Your full name"><div class="err"></div></div>
   <div class="fld"><label for="je">Email</label><input id="je" type="email" autocomplete="email" placeholder="you@email.com"><div class="err"></div></div>
   <div class="row2"><div class="fld"><label for="ji">Instagram handle</label><input id="ji" placeholder="@yourhandle"></div><div class="fld"><label for="jd">Date of birth</label><input id="jd" type="date"><div class="err"></div></div></div>
-  <div class="fld"><label>I mostly shop</label><div class="seg">${['His','Hers','Both'].map(o=>`<button type="button" class="${S.shopPref===o?'on':''}" data-pref="${o}">${o.toUpperCase()}</button>`).join('')}</div></div>
+  <div class="fld"><label>I mostly shop</label><div class="seg">${['His','Hers'].map(o=>`<button type="button" class="${S.shopPref===o?'on':''}" data-pref="${o}">${o.toUpperCase()}</button>`).join('')}</div></div>
   <label class="chk"><input type="checkbox" id="jc" checked> Email me about drops and events. I can unsubscribe any time.</label>
   <button class="btn b-red full" type="submit">Join free</button></form>
   <div class="small muted">Aged 16 or 17? You can join for drops and points. <b style="color:var(--red);border:1px solid var(--red);padding:1px 5px;border-radius:2px">18+</b> Events are 18+, with photo ID checked at the door.</div>`;
  const badge=!open?['COMING SOON','var(--sky)','var(--navy)']:!m?['LOCKED','var(--sky)','var(--navy)']:!ad?['18+ ONLY','var(--sky)','var(--navy)']:['UNLOCKED','var(--red)','#fff'];
  const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="sn" style="color:var(--navy)"><i style="background:var(--navy)">2</i>STEP 2 · MEMBERS ONLY</div><span class="lock" style="background:${badge[1]};color:${badge[2]}">${LOCK} ${badge[0]}</span></div>
-  <div><h3 style="font-size:36px">First ebe.wldwide DJ Night</h3><div class="it muted" style="font-size:22px">${open?'Date, time and venue to be announced':'Coming soon'}</div></div>`;
+  <div><h3 style="font-size:36px;text-transform:uppercase">First ebe.wldwide DJ Night</h3><div class="it muted" style="font-size:22px">${open?'Date, time and venue to be announced':'Coming soon'}</div></div>`;
  const rules=`<div class="note" style="background:var(--sky);color:var(--navy);display:block"><b>How tickets work.</b> Up to 2 per member: one for you and one for a guest who is also a member. Each ticket is issued in its holder's name, checked against photo ID at the door. Events are 18+.</div>`;
  const step2=!open?`${head}<p style="margin:0">Tickets go on sale here, for members only. ${m?"You're on the list. We'll email you the moment they open.":"Join now and you'll be the first to hear."}</p>${rules}
   ${m?'':`<button class="btn b-navy full" data-scrollto="step1">Join to hear first</button>`}<button class="lnk" style="justify-self:start" data-preview>Prototype: preview how ticket sales will work</button>`
@@ -456,7 +456,7 @@ ticket:()=>{const t=S.lastTicket;if(!t)return `<section class="tkwrap"><h1 style
  return `<section class="tkwrap"><div class="small" style="color:var(--navy);opacity:.6;text-align:center">Payment complete. ${t.names.length>1?'Each ticket is emailed in its holder\'s name.':'This is the e-ticket sent by email.'}</div>
  ${t.names.map(n=>`<div class="ticket"><div class="tkt"><div style="display:grid;gap:8px"><img src="img/logo-white.png" alt="TM logo" style="height:40px;width:auto;justify-self:start"><span style="font:400 13px MF;letter-spacing:.16em">TOUTLEMONDEMANGE</span></div><span style="background:var(--red);font:700 11px DM Sans;letter-spacing:.16em;padding:7px 12px">E-TICKET</span></div>
  <div class="tri" style="height:5px"><i></i><i></i><i></i></div>
- <div class="tkb"><div><h2 style="font-size:30px">First ebe.wldwide DJ Night</h2><div class="it muted" style="font-size:20px">presented by Toutlemondemange</div></div>
+ <div class="tkb"><div><h2 style="font-size:30px;text-transform:uppercase">First ebe.wldwide DJ Night</h2><div class="it muted" style="font-size:20px">presented by Toutlemondemange</div></div>
  <div style="background:var(--sky);border-radius:8px;padding:18px 20px"><div class="k">MEMBER NAME</div><div style="font:400 28px MF;color:var(--navy)">${esc(n)}</div></div>
  <div><div class="k">VENUE</div><div class="v">To be announced</div></div>
  <div class="row2"><div><div class="k">DATE</div><div class="v">To be announced</div></div><div><div class="k">TIME</div><div class="v">${t.type==='std'?'Entry before midnight':'Entry after midnight'}</div></div></div></div>
